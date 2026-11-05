@@ -55,3 +55,7 @@ ffmpeg -i $D/prx-explainer-ig-silent.mp4 -i $D/prx-explainer-ig-sound.wav \
   -af loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000 -c:v copy -c:a aac -b:a 192k -shortest $D/prx-explainer-ig.mp4
 node scripts/render.mjs --page pieces/prx-explainer-ig/index.html --stills 0.8,2.3,4.5   # PNGs into $D
 ```
+
+### PRX explainer, social edit (version 1 of 4 style variants)
+
+The same 5-second storyboard and copy, cut as a Reels/TikTok edit. It locks to a 120 bpm grid with word-by-word captions on the eighth notes, a highlight wipe on "cashback", camera punch-ins, a whip-pan into the payoff, sticker pops, a hard cut and impact into the end card, then a still CTA hold. The sound is a light groove with a pop on every word. Rebuild it the same way as above, with `pieces/prx-explainer-ig-social/`.

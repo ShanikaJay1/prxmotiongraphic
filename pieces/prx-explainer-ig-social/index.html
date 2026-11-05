@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRX Explainer: Social Edit</title>
+<style>
+/* ---- Fonts (self-hosted so frame export is deterministic) ---------------- */
+@font-face { font-family: 'Manrope'; font-weight: 800; src: url(../../assets/fonts/manrope-latin-800-normal.woff2) format('woff2'); }
+
+/* ---- PRX tokens (from the PRX design system) ----------------------------- */
+:root {
+  --dark-1: #120f24;
+  --primary: #753fe4; --secondary: #df9bff;
+  --ink: #ffffff; --on-primary: #f5f5f5;
+  --category-tan: #e6b070;
+  --font-sans: 'Manrope', system-ui, sans-serif;
+}
+
+html, body { margin: 0; background: #000; }
+body { display: grid; place-items: center; min-height: 100vh; overflow: hidden; }
+
+/* 1080x1920 stage; scaled to fit the window in preview, 1:1 in export.
+   Instagram safe area: text and key elements stay between y 250 and 1600. */
+#stage {
+  position: relative; width: 1080px; height: 1920px; overflow: hidden;
+  background: var(--dark-1); color: var(--ink); font-family: var(--font-sans);
+  transform-origin: center center;
+}
+.abs { position: absolute; }
+.layer { position: absolute; inset: 0; }
+[data-anim] { will-change: transform, opacity, filter; }
+#cam { transform-origin: 540px 960px; }
+
+#bg-grad { inset: 0; background: url(../../assets/brand/bg-gradient.svg) center / cover no-repeat; opacity: 0.9; }
+
+/* Kinetic captions: one word at a time, Reels-style */
+.cap {
+  left: 0; right: 0;
+  font-weight: 800; font-size: 112px; line-height: 1.05; letter-spacing: -3px; text-align: center;
+  text-shadow: 0 8px 40px rgba(18,15,36,0.55);
+}
+.cap .line { display: block; white-space: nowrap; margin-bottom: 8px; }
+.cap .w + .w { margin-left: 24px; }
+.w { display: inline-block; position: relative; opacity: 0; transform-origin: 50% 70%; }
+/* Highlight: a brand-primary block wipes on behind the key word */
+.w.hl { padding: 0 22px; }
+.w.hl::before {
+  content: ''; position: absolute; inset: 6px 0 -2px; z-index: -1;
+  background: var(--primary); border-radius: 22px;
+  transform: scaleX(var(--hl, 0)); transform-origin: left center;
+}
+.w.tan { color: var(--category-tan); }
+
+/* 3D stickers */
+.obj img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+#card { width: 760px; height: 760px; left: 160px; top: 720px; }
+#card img { width: 100%; height: 100%; display: block; }
+#card-sweep {
+  position: absolute; inset: 0;
+  -webkit-mask: url(../../assets/3d/payment-card-1.png) center / contain no-repeat;
+          mask: url(../../assets/3d/payment-card-1.png) center / contain no-repeat;
+  background: linear-gradient(105deg, rgba(255,255,255,0) 40%, rgba(255,255,255,0.7) 50%, rgba(255,255,255,0) 60%);
+  background-size: 300% 100%; background-repeat: no-repeat;
+}
+
+#end-lockup { width: 820px; left: 130px; top: 520px; }
+#end-lockup img { width: 100%; display: block; }
+#end-cta {
+  left: 50%; top: 1180px; margin-left: -360px; width: 720px; box-sizing: border-box;
+  background: var(--primary); color: var(--on-primary); border-radius: 36px;
+  font-weight: 800; font-size: 56px; letter-spacing: -1px; text-align: center; padding: 44px 0;
+  box-shadow: 0 30px 80px rgba(117,63,228,0.45);
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="abs" id="bg-grad"></div>
+
+  <div class="layer" id="cam" data-anim>
+    <!-- S1 · Hook -->
+    <div class="layer" id="s1" data-anim>
+      <div class="abs obj" id="o-coffee" data-anim style="left:70px;top:330px;width:330px;height:330px"><img src="../../assets/3d/coffee.png" alt=""></div>
+      <div class="abs obj" id="o-handbag" data-anim style="left:700px;top:380px;width:310px;height:310px"><img src="../../assets/3d/handbag.png" alt=""></div>
+      <div class="abs obj" id="o-sneakers" data-anim style="left:330px;top:1290px;width:440px;height:440px"><img src="../../assets/3d/sneakers.png" alt=""></div>
+      <div class="abs cap" id="cap1" style="top:780px">
+        <div class="line"><span class="w">You</span><span class="w">could</span><span class="w">be</span></div><div class="line"><span class="w">earning</span><span class="w hl">cashback</span></div>
+      </div>
+    </div>
+
+    <!-- S2 · Payoff -->
+    <div class="layer" id="s2" data-anim>
+      <div class="abs obj" id="k-coffee" data-anim style="left:40px;top:1380px;width:250px;height:250px"><img src="../../assets/3d/coffee.png" alt=""></div>
+      <div class="abs obj" id="k-handbag" data-anim style="left:800px;top:640px;width:240px;height:240px"><img src="../../assets/3d/handbag.png" alt=""></div>
+      <div class="abs obj" id="k-sneakers" data-anim style="left:740px;top:1390px;width:300px;height:300px"><img src="../../assets/3d/sneakers.png" alt=""></div>
+      <div class="abs" id="card" data-anim><img src="../../assets/3d/payment-card-1.png" alt=""><div id="card-sweep"></div></div>
+      <div class="abs cap" id="cap2" style="top:300px">
+        <div class="line"><span class="w">On</span><span class="w">the</span><span class="w">shopping</span></div><div class="line"><span class="w">you</span><span class="w tan">already</span><span class="w tan">do.</span></div>
+      </div>
+    </div>
+
+    <!-- S3 · Call to action -->
+    <div class="layer" id="s3" data-anim>
+      <div class="abs" id="end-lockup" data-anim><img src="../../assets/brand/lockup.png" alt="PRX Vault"></div>
+      <div class="abs" id="end-cta" data-anim>Sign up for free</div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================================
+   SOCIAL EDIT: hard cuts, word-by-word captions and punch-ins, all locked
+   to a 120 bpm grid (one beat = 0.5s, captions land on eighth notes).
+   Easing and travel tokens are from prx-motion.css; POP is the one addition,
+   an overshoot curve for the sticker/caption pops this edit style relies on.
+   ========================================================================= */
+const EASE = {
+  enter:  [0.16, 1, 0.3, 1],
+  exit:   [0.7, 0, 0.84, 0],
+  move:   [0.76, 0, 0.24, 1],
+  settle: [0.25, 1, 0.5, 1],
+  pop:    [0.34, 1.56, 0.64, 1],
+};
+const DUR = { micro: 0.2, fast: 0.4, base: 0.7 };
+const PX = 2;
+const TRAVEL = { sm: 12 * PX, md: 32 * PX, lg: 72 * PX };
+
+const BPM = 120, BEAT = 60 / BPM, EIGHTH = BEAT / 2;
+/* Scene start times (storyboard: 1.5s + 1.7s + 1.8s) */
+const S1 = 0.0, S2 = 1.5, S3 = 3.2;
+const TOTAL = 5.0;
+const FPS = 30;
+const WHIP = 0.14;                 // whip-pan length, centred on the S2 cut
+const CAP1 = [0, 1, 2, 3, 4].map(i => S1 + i * EIGHTH);            // You could be earning cashback
+const CAP2 = [0, 0, 1, 2, 3, 4].map(i => S2 + 0.1 + i * EIGHTH);  // "On the" land together
+const PUNCHES = [CAP1[4], S2 + 0.1 + 4 * EIGHTH + EIGHTH];          // on "cashback", and on "do."
+
+/* ---- cubic-bezier solver ------------------------------------------------- */
+function bezier([x1, y1, x2, y2]) {
+  const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+  const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+  const sx = t => ((ax * t + bx) * t + cx) * t;
+  const sy = t => ((ay * t + by) * t + cy) * t;
+  const dx = t => (3 * ax * t + 2 * bx) * t + cx;
+  return x => {
+    if (x <= 0) return 0; if (x >= 1) return 1;
+    let t = x;
+    for (let i = 0; i < 8; i++) { const e = sx(t) - x, d = dx(t); if (Math.abs(e) < 1e-6) break; if (Math.abs(d) < 1e-6) break; t -= e / d; }
+    let lo = 0, hi = 1;
+    if (Math.abs(sx(t) - x) > 1e-5) { t = x; while (hi - lo > 1e-6) { if (sx(t) < x) lo = t; else hi = t; t = (lo + hi) / 2; } }
+    return sy(t);
+  };
+}
+const E = Object.fromEntries(Object.entries(EASE).map(([k, v]) => [k, bezier(v)]));
+const prog = (t, start, dur, ease) => ease(Math.min(1, Math.max(0, (t - start) / dur)));
+const lerp = (a, b, p) => a + (b - a) * p;
+const on = (t, a, b) => t >= a && t < b;
+
+/* ---- element helpers ----------------------------------------------------- */
+const $ = id => document.getElementById(id);
+function set(el, { o = 1, x = 0, y = 0, s = 1, r = 0, b = 0 }) {
+  el.style.opacity = o.toFixed(4);
+  el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${s.toFixed(4)}) rotate(${r.toFixed(2)}deg)`;
+  el.style.filter = b > 0.01 ? `blur(${b.toFixed(2)}px)` : 'none';
+}
+/* Pop in at `a`: overshoot scale from `from`, small lift */
+function pop(el, t, a, { d = DUR.fast * 0.75, from = 0.4, dy = TRAVEL.sm, r = 0 } = {}) {
+  const p = prog(t, a, d, E.pop);
+  const seen = t >= a;
+  set(el, { o: seen ? Math.min(1, (t - a) / 0.05) : 0, y: (1 - p) * dy, s: seen ? lerp(from, 1, p) : from, r: (1 - p) * r });
+  return p;
+}
+/* Camera punch: a quick push that eases back over one beat */
+const punch = (t, a, amt = 0.06) => {
+  if (t < a) return 0;
+  const up = prog(t, a, 0.06, E.enter), down = prog(t, a + 0.06, BEAT, E.settle);
+  return amt * up * (1 - down);
+};
+
+/* ---- the timeline: pure function of t, seekable ------------------------- */
+function render(t) {
+  /* Camera: opens on a snap zoom-out, punches on the key words, and the hard
+     cut into the end card lands on a zoom-out too */
+  const open = 1 + 0.12 * (1 - prog(t, S1, DUR.base * 0.6, E.enter));
+  const endSnap = t >= S3 ? 1 + 0.1 * (1 - prog(t, S3, DUR.base * 0.6, E.enter)) : 1;
+  const camS = open * endSnap * (1 + PUNCHES.reduce((acc, a) => acc + punch(t, a), 0));
+  const shake = on(t, S3, S3 + 0.12) ? Math.sin((t - S3) * 160) * 6 * (1 - (t - S3) / 0.12) : 0;
+  set($('cam'), { s: camS, x: shake });
+
+  /* Whip-pan S1 → S2: the outgoing scene smears left, the next slides in */
+  const w0 = S2 - WHIP / 2;
+  const wOut = prog(t, w0, WHIP / 2, E.exit), wIn = prog(t, S2, WHIP / 2, E.enter);
+  set($('s1'), { o: t < S2 ? 1 : 0, x: -wOut * 900, b: wOut * 40 });
+  set($('s2'), { o: on(t, S2, S3) ? 1 : 0, x: (1 - wIn) * 900, b: (1 - wIn) * 40 });
+  set($('s3'), { o: t >= S3 ? 1 : 0 });
+
+  /* S1 · Hook: objects slam in on the downbeat, words land on the eighths */
+  [['o-coffee', -8], ['o-handbag', 10], ['o-sneakers', -6]].forEach(([id, r], i) => {
+    pop($(id), t, S1 + i * 0.04, { d: DUR.fast, from: 0.2, dy: TRAVEL.md, r: r * 3 });
+    $(id).style.transform += ` translateY(${(Math.sin(t * 3 + i * 2) * 8).toFixed(2)}px)`;
+  });
+  [...$('cap1').querySelectorAll('.w')].forEach((el, i) => pop(el, t, CAP1[i]));
+  $('cap1').querySelector('.hl').style.setProperty('--hl', prog(t, CAP1[4] + 0.04, DUR.micro, E.move).toFixed(4));
+
+  /* S2 · Payoff: card pops to centre, stickers pop around it, sweep on "do." */
+  {
+    const p = pop($('card'), t, S2 + 0.02, { d: DUR.fast, from: 0.5, dy: TRAVEL.lg, r: -14 });
+    const bob = Math.sin((t - S2) * 2.6) * 10;
+    $('card').style.transform += ` translateY(${bob.toFixed(2)}px) rotate(${(Math.sin((t - S2) * 1.8) * 2).toFixed(2)}deg)`;
+    const sweep = prog(t, PUNCHES[1] - 0.05, DUR.base * 0.6, E.move);
+    $('card-sweep').style.backgroundPosition = `${lerp(100, 0, sweep).toFixed(2)}% 0`;
+  }
+  ['k-handbag', 'k-coffee', 'k-sneakers'].forEach((id, i) => {
+    pop($(id), t, S2 + 0.35 + i * EIGHTH, { from: 0.2, r: (i % 2 ? 12 : -12) });
+    $(id).style.transform += ` translateY(${(Math.sin(t * 3 + i) * 6).toFixed(2)}px)`;
+  });
+  [...$('cap2').querySelectorAll('.w')].forEach((el, i) => pop(el, t, CAP2[i]));
+
+  /* S3 · Call to action: lockup slams in on the cut, CTA pops on the next
+     eighth, one press pulse on the beat, then a still hold to the end */
+  pop($('end-lockup'), t, S3, { d: DUR.fast, from: 0.7, dy: 0 });
+  pop($('end-cta'), t, S3 + EIGHTH, { from: 0.6 });
+  {
+    const a = S3 + 2 * EIGHTH;
+    const press = t >= a ? Math.sin(Math.min(1, (t - a) / 0.24) * Math.PI) * 0.06 : 0;
+    if (t >= a) $('end-cta').style.transform = `scale(${(1 - press).toFixed(4)})`;
+  }
+}
+
+/* ---- playback / export hooks -------------------------------------------- */
+window.PRX_TIMELINE = { TOTAL, FPS, render };
+window.seek = t => render(t);
+
+function fit() {
+  if (new URLSearchParams(location.search).has('export')) return;
+  const s = Math.min(innerWidth / 1080, innerHeight / 1920);
+  $('stage').style.transform = `scale(${s})`;
+}
+addEventListener('resize', fit); fit();
+
+if (!new URLSearchParams(location.search).has('export')) {
+  let t0 = null;
+  const loop = now => { if (t0 == null) t0 = now; render(((now - t0) / 1000) % (TOTAL + 1)); requestAnimationFrame(loop); };
+  document.fonts.ready.then(() => requestAnimationFrame(loop));
+} else {
+  render(0);
+}
+</script>
+</body>
+</html>
