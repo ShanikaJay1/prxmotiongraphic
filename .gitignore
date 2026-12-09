@@ -4,3 +4,5 @@ oks/out/*.png
 oks/out/seg-*
 clearline/out/*.png
 clearline/out/seg-*
+drift/out/*.png
+drift/out/seg-*

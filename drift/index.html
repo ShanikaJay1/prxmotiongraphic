@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drift Brewing Co. · Launch Film</title>
+<style>
+@font-face { font-family: 'Barlow Condensed'; font-weight: 500; src: url(assets/fonts/barlow-condensed-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 600; src: url(assets/fonts/barlow-condensed-latin-600-normal.woff2) format('woff2'); }
+:root { --red: #F12852; --cream: #F5F0E2; --orange: #FFA41B; --teal: #00D3B4; --purple: #7019C2; --dark: #26191D; }
+html, body { margin: 0; background: #000; }
+body { display: grid; place-items: center; min-height: 100vh; overflow: hidden; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--cream); color: var(--cream); font-family: 'Barlow Condensed', sans-serif; transform-origin: center center; flex: none; }
+.abs { position: absolute; } .fill { position: absolute; inset: 0; }
+.scene { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+.cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+.ink { position: absolute; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; background: currentColor; }
+.caps { font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; white-space: nowrap; }
+.squig { position: absolute; height: 14px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='14'%3E%3Cpath d='M0 7c7-7 14-7 21 0s14 7 21 0 14-7 14 0' transform='translate(0 0)' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 42px 14px repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='14'%3E%3Cpath d='M0 7c7-7 14-7 21 0s14 7 21 0' fill='none' stroke='black' stroke-width='3'/%3E%3C/svg%3E") 0 0 / 42px 14px repeat-x; }
+.card { position: absolute; width: 430px; height: 610px; padding: 18px 18px 64px; box-sizing: border-box; background: var(--cream); box-shadow: 0 30px 60px rgba(60,20,0,0.35); }
+.card img { width: 100%; height: 100%; object-fit: cover; display: block; filter: sepia(0.35) saturate(1.15) contrast(0.95); }
+.row { position: absolute; left: -400px; white-space: nowrap; display: flex; gap: 70px; will-change: transform; }
+.row img { width: 330px; height: 292px; flex: none; }
+#wave { position: absolute; inset: 0; z-index: 30; visibility: hidden; }
+#grain { position: absolute; left: -200px; top: -200px; width: 2320px; height: 1480px; z-index: 40; opacity: 0.16; mix-blend-mode: multiply; pointer-events: none; }
+#hud { position: fixed; left: 12px; bottom: 10px; font: 12px ui-monospace, monospace; color: #888; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- A · sunset -->
+  <div class="scene" id="A" style="background:#3b2a2a">
+    <img class="cover" id="a-img" src="assets/img/sunset.jpg" style="filter:sepia(0.4) saturate(1.2) contrast(0.92) brightness(0.92)">
+    <div class="fill" style="background:linear-gradient(180deg,rgba(255,190,120,0.18),rgba(120,50,40,0.32))"></div>
+    <div class="ink" id="a-t" style="--m:url(assets/brand/eachbrew.svg);left:410px;top:290px;width:1100px;height:465px;color:var(--cream)"></div>
+    <div class="squig" id="a-s1" style="left:700px;top:818px;width:126px;color:var(--cream)"></div>
+    <div class="caps abs" id="a-c" style="left:0;width:1920px;text-align:center;top:800px;font-size:40px;color:var(--cream)">Drift Brewing Co.</div>
+    <div class="squig" id="a-s2" style="left:1094px;top:818px;width:126px;color:var(--cream)"></div>
+  </div>
+
+  <!-- B · badge -->
+  <div class="scene" id="B" style="background:var(--red)">
+    <img class="abs" id="b-badge" src="assets/brand/badge-red.svg" style="left:508px;top:140px;width:904px">
+  </div>
+
+  <!-- C · follow the current -->
+  <div class="scene" id="C" style="background:var(--cream)">
+    <img class="abs" id="c-poster" src="assets/img/poster.png" style="left:860px;top:-420px;width:1120px">
+    <div class="fill" style="background:linear-gradient(90deg,var(--cream) 0,var(--cream) 800px,rgba(245,240,226,0) 960px)"></div>
+    <div class="ink" id="c-t" style="--m:url(assets/brand/follow.svg);left:120px;top:250px;width:760px;height:282px;color:var(--red)"></div>
+    <div class="squig" id="c-s" style="left:130px;top:580px;width:210px;color:var(--red)"></div>
+    <div class="caps abs" id="c-1" style="left:130px;top:630px;font-size:54px;color:var(--dark)">Born in LA’s Arts District.</div>
+    <div class="caps abs" id="c-2" style="left:130px;top:706px;font-size:54px;color:var(--dark)">Family-owned.</div>
+    <div class="caps abs" id="c-3" style="left:130px;top:782px;font-size:54px;color:var(--red)">Crafted with intention.</div>
+  </div>
+
+  <!-- D · the three beers (built in script) -->
+  <div id="beers"></div>
+
+  <!-- E · craft follows motion -->
+  <div class="scene" id="E" style="background:var(--orange)">
+    <div class="squig" id="e-icons" style="left:-200px;top:70px;width:900px;color:#E88A00;transform-origin:0 0"></div>
+    <div class="squig" id="e-icons2" style="left:-200px;top:960px;width:900px;color:#E88A00;transform-origin:0 0"></div>
+    <div class="card" id="e-c1" style="left:170px;top:230px"><img src="assets/img/bar.jpg"></div>
+    <div class="card" id="e-c2" style="left:1320px;top:240px"><img src="assets/img/surf.jpg"></div>
+    <div class="ink" id="e-t" style="--m:url(assets/brand/craft.svg);left:680px;top:258px;width:560px;height:564px;color:var(--cream)"></div>
+  </div>
+
+  <!-- F · badge marquee -->
+  <div class="scene" id="F" style="background:var(--dark)">
+    <div id="f-wrap" class="fill" style="transform:rotate(-4deg) scale(1.08)">
+      <div class="row" id="f-r1" style="top:60px"></div>
+      <div class="row" id="f-r2" style="top:395px"></div>
+      <div class="row" id="f-r3" style="top:730px"></div>
+    </div>
+  </div>
+
+  <!-- G · end card -->
+  <div class="scene" id="G" style="background:var(--red)">
+    <div class="squig" id="g-w1" style="left:-100px;top:120px;width:2200px;color:#D81F47"></div>
+    <div class="squig" id="g-w2" style="left:-100px;top:950px;width:2200px;color:#D81F47"></div>
+    <img class="abs" id="g-badge" src="assets/brand/badge-red.svg" style="left:565px;top:70px;width:790px">
+    <div class="caps abs" id="g-c" style="left:0;width:1920px;text-align:center;top:818px;font-size:46px">Drift Brewing Company &nbsp;·&nbsp; Los Angeles, CA</div>
+    <div class="caps abs" id="g-f" style="left:0;width:1920px;text-align:center;top:1000px;font-size:28px;font-weight:500;opacity:0.75">21+ &nbsp;·&nbsp; Please drink responsibly</div>
+  </div>
+
+  <div id="wave"></div>
+  <svg id="grain"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .25  0 0 0 1.4 -0.35"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+</div>
+<div id="hud"></div>
+
+<script>
+/* ---- timeline constants (mirrored in sound.py). 96 BPM: a bar is 2.5 s -------- */
+const FPS = 60, TOTAL = 36.0, BAR = 2.5, W = 1920, H = 1080;
+const TB = 5.0, TC = 7.5, TD = 12.5, BEER = 3.75, TE = 23.75, TF = 27.5, TG = 30.0;
+const BEERS = [   /* photo, name lockup, backdrop colour, bottle x in frame, style, hops, line */
+  { id: 'endless', bg: '#DC920B', bx: 0.70, side: 'L', style: 'West Coast IPA', hops: 'Citra · Mosaic · Galaxy hops', line: 'A perpetual paradise of tropical hops.' },
+  { id: 'pacific', bg: '#00D3B4', bx: 0.30, side: 'R', style: 'Mexican Style Lager', hops: 'German pilsner malt · Saaz hops', line: 'Take a moment. Breathe. Coast on.' },
+  { id: 'neon',    bg: '#7019C2', bx: 0.72, side: 'L', style: 'Hazy Pale Ale', hops: 'Strata & Nelson Sauvin hops · Oats', line: 'Electric nights meet smooth vibes.' },
+];
+
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const pr = (t, t0, d) => clamp((t - t0) / d);
+const io = p => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const out = p => 1 - Math.pow(1 - p, 3);
+const spring = (t, f = 2.2, z = 0.55) => { if (t <= 0) return 0; const w = 2 * Math.PI * f, wd = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t)); };
+const show = (id, on) => { $(id).style.visibility = on ? 'visible' : 'hidden'; };
+/* everything floats: a slow bob and sway, like sitting on the water */
+const bob = (t, ph = 0, a = 8, r = 0.8) => `translateY(${Math.sin(t * 1.5 + ph) * a}px) rotate(${Math.sin(t * 1.1 + ph * 1.7) * r}deg)`;
+/* script lettering writes on left to right */
+const write = (id, t, t0, d = 1.3) => { const p = io(pr(t, t0, d)); $(id).style.clipPath = `inset(-10% ${(1 - p) * 104}% -10% -4%)`; };
+const rise = (id, t, t0, o = 1) => { const p = out(pr(t, t0, 0.7)); $(id).style.opacity = p * o; $(id).style.transform = `translateY(${(1 - p) * 26}px)`; };
+const draw = (id, t, t0, d = 0.8) => { $(id).style.clipPath = `inset(0 ${(1 - io(pr(t, t0, d))) * 100}% 0 0)`; };
+
+/* the current: a band of water that rolls up the frame and carries the next scene in */
+function wave(t, tc, color, d = 1.1) {
+  const t0 = tc - d / 2; if (t < t0 || t > t0 + d) return false;
+  const p = io((t - t0) / d), top = lerp(H + 160, -1700, p), bot = top + 1560, pts = [];
+  for (let x = 0; x <= W; x += 40) pts.push(`${x}px ${top + Math.sin(x / 150 + t * 7) * 46 + Math.sin(x / 61 - t * 5) * 12}px`);
+  for (let x = W; x >= 0; x -= 40) pts.push(`${x}px ${bot + Math.sin(x / 170 - t * 6) * 46}px`);
+  const w = $('wave'); w.style.visibility = 'visible'; w.style.background = color; w.style.clipPath = `polygon(${pts.join(',')})`;
+  return true;
+}
+
+function render(t) {
+  t = clamp(t, 0, TOTAL);
+  const bi = t >= TD && t < TE ? Math.min(2, Math.floor((t - TD) / BEER)) : -1;
+  const sc = t < TB ? 'A' : t < TC ? 'B' : t < TD ? 'C' : bi >= 0 ? 'D' + bi : t < TF ? 'E' : t < TG ? 'F' : 'G';
+  for (const id of ['A', 'B', 'C', 'D0', 'D1', 'D2', 'E', 'F', 'G']) show(id, id === sc);
+  $('wave').style.visibility = 'hidden';
+  wave(t, TB, '#F12852') || wave(t, TC, '#F5F0E2') || wave(t, TD, BEERS[0].bg) || wave(t, TD + BEER, BEERS[1].bg) || wave(t, TD + 2 * BEER, BEERS[2].bg) || wave(t, TE, '#FFA41B') || wave(t, TF, '#26191D') || wave(t, TG, '#F12852');
+  /* film grain boils on twelves */
+  const g = Math.floor(t * 12); $('grain').style.transform = `translate(${(g * 73) % 190}px, ${(g * 151) % 170}px)`;
+
+  if (sc === 'A') {
+    $('a-img').style.transform = `scale(${1.14 - t * 0.012}) translateY(${-t * 3}px)`;
+    write('a-t', t, 0.7, 2.2); $('a-t').style.transform = bob(t, 0, 5, 0.4);
+    draw('a-s1', t, 2.9); rise('a-c', t, 2.9); draw('a-s2', t, 3.1);
+  }
+  if (sc === 'B') {
+    const u = t - TB, s = spring(u - 0.1, 2.4, 0.5);
+    $('b-badge').style.transform = `${bob(t, 1, 7, 1.2)} scale(${lerp(0.2, 1, s)}) rotate(${lerp(-18, 0, s)}deg)`;
+    $('b-badge').style.opacity = u > 0.1 ? 1 : 0;
+  }
+  if (sc === 'C') {
+    const u = t - TC;
+    $('c-poster').style.transform = `translate(${lerp(60, 0, out(pr(u, 0, 1.6))) + Math.sin(t * 0.9) * 10}px, ${Math.sin(t * 1.5) * 9}px) rotate(${Math.sin(t * 1.1) * 0.7}deg) scale(${1.02 + u * 0.006})`;
+    write('c-t', t, TC + 0.3, 1.4); draw('c-s', t, TC + 1.5);
+    rise('c-1', t, TC + 1.7); rise('c-2', t, TC + 2.3); rise('c-3', t, TC + 2.9);
+  }
+  if (bi >= 0) {
+    const b = BEERS[bi], a = TD + bi * BEER, u = t - a, dir = b.side === 'L' ? 1 : -1;
+    const sIn = spring(u - 0.1, 1.5, 0.75);
+    $(b.id + '-img').style.transform = `translate(${(b.bx - 0.5) * W + dir * (1 - sIn) * 200}px, ${Math.sin(t * 1.5) * 10 + 20}px) rotate(${Math.sin(t * 1.1) * 0.9}deg) scale(${1.42 + u * 0.012})`;
+    write(b.id + '-n', t, a + 0.35, 1.1); $(b.id + '-n').style.transform = bob(t, bi, 4, 0.5);
+    draw(b.id + '-q', t, a + 1.1); rise(b.id + '-s', t, a + 1.2); rise(b.id + '-h', t, a + 1.45); rise(b.id + '-l', t, a + 1.8, 0.92);
+  }
+  if (sc === 'E') {
+    const u = t - TE, s1 = spring(u - 0.15, 1.8, 0.6), s2 = spring(u - 0.4, 1.8, 0.6);
+    $('e-c1').style.transform = `translateY(${(1 - s1) * 900 + Math.sin(t * 1.4) * 8}px) rotate(${lerp(-22, -7, s1) + Math.sin(t * 1.0) * 0.8}deg)`;
+    $('e-c2').style.transform = `translateY(${(1 - s2) * 900 + Math.sin(t * 1.4 + 2) * 8}px) rotate(${lerp(22, 6, s2) + Math.sin(t * 1.0 + 2) * 0.8}deg)`;
+    write('e-t', t, TE + 0.5, 1.5); $('e-t').style.transform = bob(t, 2, 5, 0.6);
+    $('e-icons').style.transform = `translateX(${-(u * 60) % 126}px) scale(3)`; $('e-icons2').style.transform = `translateX(${-126 + (u * 60) % 126}px) scale(3)`;
+  }
+  if (sc === 'F') {
+    const u = t - TF;
+    $('f-r1').style.transform = `translateX(${-u * 190}px)`; $('f-r2').style.transform = `translateX(${-640 + u * 190}px)`; $('f-r3').style.transform = `translateX(${-200 - u * 190}px)`;
+    document.querySelectorAll('#F .row img').forEach((im, i) => { im.style.transform = bob(t, i * 1.3, 9, 2.2); });
+  }
+  if (sc === 'G') {
+    const u = t - TG, s = spring(u - 0.25, 2.0, 0.55);
+    $('g-badge').style.transform = `${bob(t, 0, 9, 1.1)} scale(${lerp(0.3, 1, s)}) rotate(${lerp(14, 0, s)}deg)`;
+    $('g-badge').style.opacity = u > 0.25 ? 1 : 0;
+    rise('g-c', t, TG + 1.3); rise('g-f', t, TG + 1.9, 0.75);
+    $('g-w1').style.transform = `translateX(${-(u * 30) % 42}px)`; $('g-w2').style.transform = `translateX(${-42 + (u * 30) % 42}px)`;
+    draw('g-w1', t, TG + 0.6, 1.6); draw('g-w2', t, TG + 0.8, 1.6);
+  }
+}
+window.seek = async t => render(t);
+window.FILM = { TOTAL, FPS };
+
+async function init() {
+  BEERS.forEach((b, i) => {
+    const x = b.side === 'L' ? 130 : 1030, ink = 'var(--cream)';
+    $('beers').insertAdjacentHTML('beforeend', `<div class="scene" id="D${i}" style="background:${b.bg}">
+      <img class="cover" id="${b.id}-img" src="assets/img/${b.id}.jpg">
+      <div class="ink" id="${b.id}-n" style="--m:url(assets/brand/name-${b.id}.svg);left:${x - 20}px;top:200px;width:780px;height:350px;color:${ink};-webkit-mask-position:left center;mask-position:left center"></div>
+      <div class="squig" id="${b.id}-q" style="left:${x}px;top:600px;width:210px"></div>
+      <div class="caps abs" id="${b.id}-s" style="left:${x}px;top:640px;font-size:68px">${b.style}</div>
+      <div class="caps abs" id="${b.id}-h" style="left:${x}px;top:732px;font-size:32px;font-weight:500">${b.hops}</div>
+      <div class="abs" id="${b.id}-l" style="left:${x}px;top:800px;font-size:44px;font-weight:500;letter-spacing:0.02em;white-space:nowrap">${b.line}</div></div>`);
+  });
+  const cols = ['red', 'green', 'orange', 'purple'];
+  ['f-r1', 'f-r2', 'f-r3'].forEach((id, r) => { for (let i = 0; i < 9; i++) $(id).insertAdjacentHTML('beforeend', `<img src="assets/brand/badge-${cols[(i + r) % 4]}.svg">`); });
+  await document.fonts.load('600 40px "Barlow Condensed"'); await document.fonts.load('500 40px "Barlow Condensed"'); await document.fonts.ready;
+  await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+  /* mask images are not in document.images: preload them so the first frame is complete */
+  await Promise.all(['eachbrew', 'follow', 'craft', 'name-endless', 'name-pacific', 'name-neon'].map(n => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = `assets/brand/${n}.svg`; })));
+  render(0); window.ready = true;
+  if (!location.search.includes('export')) {
+    const fit = () => { $('stage').style.transform = `scale(${Math.min(innerWidth / W, innerHeight / H)})`; };
+    fit(); addEventListener('resize', fit);
+    let playing = true, t = +(new URLSearchParams(location.search).get('t') || 0), last = null;
+    const loop = now => { if (last != null && playing) t = (t + (now - last) / 1000) % (TOTAL + 0.5); last = now; render(t); $('hud').textContent = t.toFixed(2) + 's  ·  space play/pause · ←/→ frame · R replay'; requestAnimationFrame(loop); };
+    addEventListener('keydown', e => { if (e.code === 'Space') playing = !playing; if (e.key === 'ArrowRight') t += 1 / FPS; if (e.key === 'ArrowLeft') t = Math.max(0, t - 1 / FPS); if (e.key === 'r') t = 0; });
+    requestAnimationFrame(loop);
+  }
+}
+init();
+</script>
+</body>
+</html>
