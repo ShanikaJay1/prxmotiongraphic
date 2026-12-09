@@ -9,92 +9,96 @@
 :root { --green: #23E484; --black: #141216; --white: #fff; --panel: #1f1e22; }
 html, body { margin: 0; background: #000; }
 body { display: grid; place-items: center; min-height: 100vh; overflow: hidden; }
-#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--black); color: var(--white); font-family: 'Archivo', sans-serif; transform-origin: center center; flex: none; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--black); color: var(--white); font-family: 'Archivo', sans-serif; transform-origin: center center; flex: none; }
 #cam, .scene, .fill { position: absolute; inset: 0; }
 .scene { visibility: hidden; overflow: hidden; perspective: 2600px; }
 .abs { position: absolute; }
 .d { font-style: italic; font-weight: 900; font-stretch: 112%; text-transform: uppercase; letter-spacing: -0.05em; line-height: 0.9; white-space: nowrap; }
-.mask { position: absolute; overflow: hidden; padding: 0.06em 0.12em 0.04em 0.02em; }
+.mask { overflow: hidden; padding: 0.06em 0.12em 0.04em 0.02em; }
 .mask > span { display: inline-block; will-change: transform; }
-.sub { font-weight: 600; font-size: 46px; letter-spacing: -0.03em; white-space: nowrap; }
-.light { font-weight: 300; font-size: 44px; letter-spacing: -0.01em; white-space: nowrap; }
+.col { position: absolute; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+.sub { font-weight: 600; font-size: 50px; letter-spacing: -0.03em; white-space: nowrap; }
+.light { font-weight: 300; font-size: 46px; letter-spacing: -0.01em; white-space: nowrap; }
 .logo { -webkit-mask: url(assets/brand/logo.svg) center / contain no-repeat; mask: url(assets/brand/logo.svg) center / contain no-repeat; aspect-ratio: 768 / 288; }
 .bgstripes { position: absolute; inset: -400px; background: repeating-linear-gradient(108deg, transparent 0 150px, rgba(35,228,132,0.045) 150px 190px, transparent 190px 230px, rgba(35,228,132,0.03) 230px 250px); }
-.glow { position: absolute; width: 1500px; height: 1500px; left: -210px; top: 420px; border-radius: 50%; background: radial-gradient(closest-side, rgba(35,228,132,0.26), rgba(35,228,132,0)); }
+.glow { position: absolute; width: 1500px; height: 1500px; top: -210px; border-radius: 50%; background: radial-gradient(closest-side, rgba(35,228,132,0.26), rgba(35,228,132,0)); }
+.marq { position: absolute; left: 0; top: 690px; font-size: 380px; color: transparent; -webkit-text-stroke: 3px rgba(35,228,132,0.17); }
+/* brand stripes: full-height skewed bars, so they always run off the top and bottom edge */
+.bars { position: absolute; left: 0; top: -300px; height: 1680px; width: 0; transform-origin: 0 50%; }
+.bars i { position: absolute; top: 0; bottom: 0; background: currentColor; }
 
-/* phone */
-.phone { position: absolute; left: 240px; top: 600px; width: 600px; height: 1180px; box-sizing: border-box; padding: 20px; border-radius: 76px; background: #09080a; border: 3px solid #34323a; box-shadow: 0 60px 120px rgba(0,0,0,0.6), 0 0 0 1px #000; transform-style: preserve-3d; }
+.phone { position: absolute; top: -50px; width: 600px; height: 1180px; box-sizing: border-box; padding: 20px; border-radius: 76px; background: #09080a; border: 3px solid #34323a; box-shadow: 0 60px 120px rgba(0,0,0,0.6), 0 0 0 1px #000; }
 .phone .screen { width: 560px; height: 1140px; border-radius: 56px; overflow: hidden; background: var(--black); }
 .phone img { display: block; width: 560px; }
 
-/* chips */
 .tag { position: absolute; padding: 20px 38px 18px; border-radius: 999px; background: var(--green); color: var(--black); font-style: italic; font-weight: 900; font-stretch: 112%; font-size: 46px; letter-spacing: -0.04em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 24px 50px rgba(0,0,0,0.5); }
-.odd { position: absolute; width: 190px; height: 190px; border-radius: 34px; background: var(--panel); border: 3px solid var(--green); box-shadow: 0 24px 50px rgba(0,0,0,0.55); display: grid; place-content: center; text-align: center; }
-.odd small { font-weight: 600; font-size: 34px; color: rgba(255,255,255,0.65); }
-.odd b { font-weight: 800; font-size: 62px; letter-spacing: -0.03em; }
-.card { position: absolute; left: 90px; top: 1330px; width: 900px; box-sizing: border-box; padding: 44px 48px 48px; border-radius: 44px; background: var(--panel); border: 3px solid rgba(35,228,132,0.55); box-shadow: 0 40px 90px rgba(0,0,0,0.65); }
+.odd { position: absolute; width: 180px; height: 180px; border-radius: 34px; background: var(--panel); border: 3px solid var(--green); box-shadow: 0 24px 50px rgba(0,0,0,0.55); display: grid; place-content: center; text-align: center; }
+.odd small { font-weight: 600; font-size: 32px; color: rgba(255,255,255,0.65); }
+.odd b { font-weight: 800; font-size: 58px; letter-spacing: -0.03em; }
+.card { position: absolute; left: 110px; top: 650px; width: 840px; box-sizing: border-box; padding: 40px 46px 42px; border-radius: 44px; background: var(--panel); border: 3px solid rgba(35,228,132,0.55); box-shadow: 0 40px 90px rgba(0,0,0,0.65); }
 .card .row { display: flex; justify-content: space-between; font-weight: 600; font-size: 40px; letter-spacing: -0.02em; }
-.card .bar { height: 18px; border-radius: 9px; background: #3a383f; margin: 26px 0 30px; overflow: hidden; }
+.card .bar { height: 18px; border-radius: 9px; background: #3a383f; margin: 24px 0 26px; overflow: hidden; }
 .card .bar i { display: block; height: 100%; border-radius: 9px; background: var(--green); width: 0; }
 .card .pts { font-weight: 800; font-size: 76px; letter-spacing: -0.03em; color: var(--green); font-variant-numeric: tabular-nums; }
 
-/* wipe */
-#wipe { position: absolute; top: -200px; left: 0; width: 2200px; height: 2320px; visibility: hidden; z-index: 50; }
+.slam .box { position: absolute; inset: 0; display: grid; place-items: center; }
+.slam .w { position: relative; display: inline-block; }
+.slam .w span { display: inline-block; }
+#wipe { position: absolute; top: -210px; left: 0; width: 2600px; height: 1500px; visibility: hidden; z-index: 50; }
 #wipe i { position: absolute; top: 0; bottom: 0; background: inherit; }
-.btn { position: absolute; padding: 30px 84px 26px; border-radius: 999px; background: var(--green); color: var(--black); font-weight: 800; font-stretch: 112%; font-size: 54px; letter-spacing: -0.02em; white-space: nowrap; }
-.corner { position: absolute; width: 900px; height: 900px; background: repeating-linear-gradient(108deg, transparent 0 60px, currentColor 60px 96px, transparent 96px 150px, currentColor 150px 170px, transparent 170px 240px); }
+.btn { position: absolute; padding: 28px 80px 24px; border-radius: 999px; background: var(--green); color: var(--black); font-weight: 800; font-stretch: 112%; font-size: 52px; letter-spacing: -0.02em; white-space: nowrap; transform-origin: 0 50%; }
 #hud { position: fixed; left: 12px; bottom: 10px; font: 12px ui-monospace, monospace; color: #888; }
 </style>
 </head>
 <body>
 <div id="stage">
  <div id="cam">
-
-  <!-- A · hook -->
-  <div class="scene" id="A">
-    <div class="bgstripes"></div>
-    <img class="abs" id="a-mark" src="assets/brand/mark.svg" style="left:80px;top:420px;width:170px">
-    <div class="mask d" style="left:72px;top:680px"><span id="a1" data-fit="900">Ready for</span></div>
-    <div class="mask d" style="left:72px;top:880px"><span id="a2" data-fit="900">your next</span></div>
-    <div class="mask d" style="left:72px;top:1080px;color:var(--green)"><span id="a3" data-fit="900" data-max="470">Win?</span></div>
-  </div>
+  <div id="slams"></div>
 
   <!-- B · logo -->
   <div class="scene" id="B" style="background:var(--green);color:var(--black)">
-    <div class="corner" id="b-corner" style="right:-260px;bottom:-200px;color:#fff"></div>
-    <div class="logo abs" id="b-logo" style="left:110px;top:560px;width:860px;background:var(--black)"></div>
-    <div class="mask sub" style="left:0;top:940px;width:1080px;text-align:center;padding:0"><span id="b1" style="text-transform:uppercase;font-weight:800;font-stretch:112%">Crypto casino &amp; sportsbook</span></div>
-    <div class="mask light" style="left:0;top:1020px;width:1080px;text-align:center;padding:0"><span id="b2">Built for speed, fairness and rewards.</span></div>
+    <div class="bars" id="b-bars" style="color:#fff"><i style="left:0;width:70px"></i><i style="left:120px;width:40px"></i><i style="left:210px;width:90px"></i><i style="left:350px;width:22px"></i><i style="left:420px;width:56px"></i></div>
+    <div class="logo abs" id="b-logo" style="left:480px;top:230px;width:960px;background:var(--black)"></div>
+    <div class="mask sub abs" style="left:0;top:660px;width:1920px;text-align:center;padding:0;font-size:58px"><span id="b1" style="text-transform:uppercase;font-weight:800;font-stretch:112%">Crypto casino &amp; sportsbook</span></div>
+    <div class="mask light abs" style="left:0;top:752px;width:1920px;text-align:center;padding:0"><span id="b2">Built for speed, fairness and rewards.</span></div>
   </div>
 
   <!-- C · casino -->
   <div class="scene" id="C">
-    <div class="bgstripes"></div><div class="glow"></div>
-    <div class="mask d" style="left:72px;top:150px;color:var(--green)"><span id="c-h" data-fit="930">Casino</span></div>
-    <div class="mask sub" style="left:80px;top:430px"><span id="c-s">Slots. Baccarat. Roulette.</span></div>
-    <div class="phone" id="c-phone"><div class="screen"><img id="c-img" src="assets/ui/5@3x.png"></div></div>
-    <div class="tag" id="c-t1" style="left:44px;top:900px">Slots</div>
-    <div class="tag" id="c-t2" style="left:700px;top:1180px">Baccarat</div>
-    <div class="tag" id="c-t3" style="left:60px;top:1470px">Roulette</div>
+    <div class="bgstripes"></div><div class="glow" style="left:640px"></div>
+    <div class="marq d" id="c-m"></div>
+    <div class="col" style="left:110px;top:110px;height:560px">
+      <div class="mask d" style="color:var(--green)"><span id="c-h" data-fit="860">Casino</span></div>
+      <div class="mask sub"><span id="c-s">Slots. Baccarat. Roulette.</span></div>
+    </div>
+    <div class="phone" id="c-phone" style="left:1110px"><div class="screen"><img id="c-img" src="assets/ui/5@3x.png"></div></div>
+    <div class="tag" id="c-t1" style="left:1030px;top:270px">Slots</div>
+    <div class="tag" id="c-t2" style="left:1530px;top:500px">Baccarat</div>
+    <div class="tag" id="c-t3" style="left:1000px;top:740px">Roulette</div>
   </div>
 
   <!-- D · sportsbook -->
   <div class="scene" id="D">
-    <div class="bgstripes"></div><div class="glow"></div>
-    <div class="mask d" style="left:72px;top:190px;color:var(--green)"><span id="d-h" data-fit="930">Sportsbook</span></div>
-    <div class="mask sub" style="left:80px;top:430px"><span id="d-s">Soccer. Basketball. Volleyball.</span></div>
-    <div class="phone" id="d-phone"><div class="screen"><img id="d-img" src="assets/ui/3@3x.png"></div></div>
-    <div class="odd" id="d-o1" style="left:40px;top:1010px"><small>1</small><b>3.28</b></div>
-    <div class="odd" id="d-o2" style="left:850px;top:1230px"><small>X</small><b>3.59</b></div>
-    <div class="odd" id="d-o3" style="left:70px;top:1470px"><small>2</small><b>2.01</b></div>
+    <div class="bgstripes"></div><div class="glow" style="left:-220px"></div>
+    <div class="marq d" id="d-m"></div>
+    <div class="col" style="left:950px;top:110px;height:560px">
+      <div class="mask d" style="color:var(--green)"><span id="d-h" data-fit="860">Sportsbook</span></div>
+      <div class="mask sub"><span id="d-s">Soccer. Basketball. Volleyball.</span></div>
+    </div>
+    <div class="phone" id="d-phone" style="left:210px"><div class="screen"><img id="d-img" src="assets/ui/3@3x.png"></div></div>
+    <div class="odd" id="d-o1" style="left:150px;top:300px"><small>1</small><b>3.28</b></div>
+    <div class="odd" id="d-o2" style="left:670px;top:500px"><small>X</small><b>3.59</b></div>
+    <div class="odd" id="d-o3" style="left:170px;top:720px"><small>2</small><b>2.01</b></div>
   </div>
 
   <!-- E · rewards -->
   <div class="scene" id="E">
-    <div class="bgstripes"></div><div class="glow"></div>
-    <div class="mask d" style="left:72px;top:160px;color:var(--green)"><span id="e-h" data-fit="930">Rewards</span></div>
-    <div class="mask sub" style="left:80px;top:430px"><span id="e-s">Levels. Loyalty points. Bonuses.</span></div>
-    <div class="phone" id="e-phone"><div class="screen"><img src="assets/ui/4@3x.png"></div></div>
+    <div class="bgstripes"></div><div class="glow" style="left:640px"></div>
+    <div class="col" style="left:110px;top:90px;height:540px">
+      <div class="mask d" style="color:var(--green)"><span id="e-h" data-fit="860">Rewards</span></div>
+      <div class="mask sub"><span id="e-s">Levels. Loyalty points. Bonuses.</span></div>
+    </div>
+    <div class="phone" id="e-phone" style="left:1110px"><div class="screen"><img src="assets/ui/4@3x.png"></div></div>
     <div class="card" id="e-card">
       <div class="row"><span>2 Amateur</span><span>3 Gambler</span></div>
       <div class="bar"><i id="e-bar"></i></div>
@@ -102,31 +106,32 @@ body { display: grid; place-items: center; min-height: 100vh; overflow: hidden; 
     </div>
   </div>
 
-  <!-- F · three slams -->
-  <div class="scene" id="F1"><div class="abs d" id="f1" style="left:70px;top:780px;color:var(--green)"><span data-fit="940">Speed.</span></div></div>
-  <div class="scene" id="F2" style="background:var(--green);color:var(--black)"><div class="abs d" id="f2" style="left:70px;top:820px"><span data-fit="940">Fairness.</span></div></div>
-  <div class="scene" id="F3" style="background:#fff;color:var(--black)"><div class="abs d" id="f3" style="left:70px;top:820px"><span data-fit="940">Rewards.</span></div></div>
-
   <!-- G · end card -->
   <div class="scene" id="G">
     <div class="bgstripes"></div>
-    <div class="corner" id="g-corner" style="right:-330px;top:-560px;color:var(--green)"></div>
-    <div class="logo abs" id="g-logo" style="left:170px;top:620px;width:740px;background:var(--green)"></div>
-    <div class="mask d" style="left:0;top:950px;width:1080px;text-align:center;padding-left:0;padding-right:0"><span id="g-h" data-fit="800">Play smarter</span></div>
-    <div class="mask light" style="left:0;top:1110px;width:1080px;text-align:center;padding:0"><span id="g-s">Crypto casino &amp; sportsbook</span></div>
-    <div class="btn" id="g-btn" style="left:540px;top:1280px">PLAY NOW</div>
-    <div class="abs light" id="g-foot" style="left:0;width:1080px;top:1790px;text-align:center;font-size:34px;font-weight:400;opacity:.55">18+ | Play responsibly</div>
+    <div class="bars" id="g-bars" style="color:var(--green)"><i style="left:0;width:70px"></i><i style="left:120px;width:40px"></i><i style="left:210px;width:90px"></i><i style="left:350px;width:22px"></i><i style="left:420px;width:56px"></i></div>
+    <div class="phone" id="g-p1" style="left:760px"><div class="screen"><img src="assets/ui/5@3x.png"></div></div>
+    <div class="phone" id="g-p3" style="left:1320px"><div class="screen"><img src="assets/ui/4@3x.png"></div></div>
+    <div class="phone" id="g-p2" style="left:1040px"><div class="screen"><img src="assets/ui/3@3x.png"></div></div>
+    <div class="logo abs" id="g-logo" style="left:120px;top:200px;width:660px;background:var(--green);transform-origin:20% 50%"></div>
+    <div class="mask d abs" style="left:112px;top:480px"><span id="g-h" data-fit="660">Play smarter</span></div>
+    <div class="mask light abs" style="left:120px;top:596px;padding:0"><span id="g-s">Crypto casino &amp; sportsbook</span></div>
+    <div class="btn" id="g-btn" style="left:120px;top:720px">PLAY NOW</div>
+    <div class="abs light" id="g-foot" style="left:122px;top:970px;font-size:30px;font-weight:400">18+ | Play responsibly</div>
   </div>
-
  </div>
  <div id="wipe"><i style="left:-70px;width:34px"></i><i style="left:-150px;width:22px"></i><i style="left:-215px;width:10px"></i><i style="right:-70px;width:34px"></i><i style="right:-150px;width:22px"></i></div>
 </div>
 <div id="hud"></div>
 
 <script>
-/* ---- timeline constants (mirrored in sound.py) --------------------------- */
-const FPS = 60, TOTAL = 24.0, BEAT = 0.5;
-const TA = 0, TB = 2.5, TC = 5.0, TD = 9.0, TE = 13.0, TF1 = 16.5, TF2 = 17.5, TF3 = 18.5, TG = 19.5;
+/* ---- timeline constants (mirrored in sound.py). 150 BPM, every cut on a beat ---- */
+const FPS = 60, TOTAL = 18.4, BEAT = 0.4, W = 1920, H = 1080;
+const TB = 2.0, TC = 3.6, TD = 6.4, TE = 9.2, TF = 12.0, TG = 14.4;
+const SLAMS = [   /* [start, end, background, ink, word] */
+  [0.0, 0.4, '#141216', '#ffffff', 'Ready'], [0.4, 0.8, '#ffffff', '#141216', 'For your'], [0.8, 1.2, '#141216', '#ffffff', 'Next'], [1.2, TB, '#141216', '#23E484', 'Win?'],
+  [TF, TF + 0.8, '#141216', '#23E484', 'Speed.'], [TF + 0.8, TF + 1.6, '#23E484', '#141216', 'Fairness.'], [TF + 1.6, TG, '#ffffff', '#141216', 'Rewards.'],
+];
 
 const $ = id => document.getElementById(id);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -142,116 +147,119 @@ const spring = (t, f = 3, z = 0.74) => {
   return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t));
 };
 const show = (id, on) => { $(id).style.visibility = on ? 'visible' : 'hidden'; };
-const rise = (id, t, t0, d = 0.7) => { const p = expo(pr(t, t0, d)); $(id).style.transform = `translateY(${(1 - p) * 110}%) rotate(${(1 - p) * 4}deg)`; };
+const rise = (id, t, t0, d = 0.5) => { const p = expo(pr(t, t0, d)); $(id).style.transform = `translateY(${(1 - p) * 110}%) rotate(${(1 - p) * 4}deg)`; };
 const pop = (id, t, t0, rot = 0, bob = 0) => {
-  const s = spring(t - t0, 3.2, 0.62), el = $(id);
+  const s = spring(t - t0, 4, 0.6), el = $(id);
   el.style.opacity = t >= t0 ? 1 : 0;
-  el.style.transform = `translateY(${Math.sin((t - t0) * 1.7 + bob) * 9}px) scale(${Math.max(0.001, s)}) rotate(${rot * (2 - s)}deg)`;
+  el.style.transform = `translateY(${Math.sin((t - t0) * 2.4 + bob) * 10}px) scale(${Math.max(0.001, s)}) rotate(${rot * (2 - s)}deg)`;
 };
 
 function wipe(t, tc, color, through) {
   const w = $('wipe');
-  const d = through ? 0.8 : 0.42, t0 = through ? tc - d / 2 : tc - d;
+  const d = through ? 0.56 : 0.3, t0 = through ? tc - d / 2 : tc - d;
   if (t < t0 || t >= t0 + d || (!through && t >= tc)) return false;
   const p = (t - t0) / d;
-  const L = through ? lerp(1500, -2700, io(p)) : lerp(1500, -560, inq(p) * 0.35 + p * 0.65);
+  const L = through ? lerp(2420, -3100, io(p)) : lerp(2200, -340, inq(p) * 0.4 + p * 0.6);
   w.style.visibility = 'visible'; w.style.background = color;
   w.style.transform = `translateX(${L}px) skewX(-18deg)`;
   return true;
 }
-
-function phone(id, t, t0, tz, side) {
-  const s = spring(t - t0, 1.9, 0.8), q = inq(pr(t, tz - 0.3, 0.3));
-  const fl = Math.sin((t - t0) * 1.3);
-  $(id).style.transform = `translate3d(${side * (1 - s) * 260 - side * q * 200}px, ${(1 - s) * 1500 + fl * 10 + q * 120}px, 0) rotateX(${lerp(26, 6, s)}deg) rotateY(${side * lerp(-34, -13, s) + fl * 1.5}deg) rotateZ(${side * lerp(8, 2.5, s)}deg) scale(${1 + (t - t0) * 0.006})`;
+function phone(id, t, t0, side, sc = 0.78, rz = 0, dx = 0) {
+  const s = spring(t - t0, 2.6, 0.72), fl = Math.sin((t - t0) * 2.1);
+  $(id).style.transform = `translate3d(${side * (1 - s) * 420 + dx}px, ${(1 - s) * 1300 + fl * 12}px, 0) rotateX(${lerp(30, 5, s)}deg) rotateY(${side * lerp(-40, -14, s) + fl * 2}deg) rotateZ(${rz + side * lerp(10, 2.5, s)}deg) scale(${sc * (1 + (t - t0) * 0.012)})`;
 }
+/* scene camera: whip in from the wipe direction, then keep pushing in */
+const whip = (id, u) => { $(id).style.transform = `translateX(${(1 - expo(pr(u, 0, 0.55))) * 150}px) scale(${1.02 + u * 0.018})`; };
+const bars = (id, x) => { $(id).style.transform = `translateX(${x}px) skewX(-18deg)`; };
 
 function render(t) {
   t = clamp(t, 0, TOTAL);
-  const sc = t < TB ? 'A' : t < TC ? 'B' : t < TD ? 'C' : t < TE ? 'D' : t < TF1 ? 'E' : t < TF2 ? 'F1' : t < TF3 ? 'F2' : t < TG ? 'F3' : 'G';
-  for (const id of ['A', 'B', 'C', 'D', 'E', 'F1', 'F2', 'F3', 'G']) show(id, id === sc);
+  const sl = SLAMS.findIndex(s => t >= s[0] && t < s[1]);
+  const sc = sl >= 0 ? 'S' + sl : t < TC ? 'B' : t < TD ? 'C' : t < TE ? 'D' : t < TF ? 'E' : 'G';
+  for (const id of ['B', 'C', 'D', 'E', 'G', ...SLAMS.map((_, i) => 'S' + i)]) show(id, id === sc);
 
   /* camera: beat punch after the drop, decays exponentially */
   let punch = 0;
-  if (t >= TB && t < TG + 0.6) { const b = (t - TB) % BEAT; punch = 0.012 * Math.exp(-b * 9); }
+  if (t >= TB && t < TG + 0.8) { const b = (t - TB) % BEAT; punch = 0.014 * Math.exp(-b * 10); }
   $('cam').style.transform = `scale(${1 + punch})`;
-  document.querySelectorAll('.bgstripes').forEach(e => { e.style.transform = `translateX(${-(t * 26) % 250}px)`; });
+  document.querySelectorAll('.bgstripes').forEach(e => { e.style.transform = `translateX(${-(t * 60) % 250}px)`; });
 
-  /* wipes */
   $('wipe').style.visibility = 'hidden';
   wipe(t, TB, '#23E484', false) || wipe(t, TC, '#141216', false) || wipe(t, TD, '#23E484', true) || wipe(t, TE, '#23E484', true) || wipe(t, TG, '#141216', false);
 
-  if (sc === 'A') {
-    const s = spring(t - 0.05, 2.6, 0.7);
-    $('a-mark').style.transform = `scale(${Math.max(0.001, s)}) rotate(${(1 - s) * -24}deg)`;
-    rise('a1', t, 0.25); rise('a2', t, 0.5); rise('a3', t, 0.95, 0.8);
-    $('A').style.transform = `scale(${1 + t * 0.016})`;
+  if (sl >= 0) {
+    const u = t - SLAMS[sl][0], s = spring(u, 5, 0.58), dir = sl % 2 ? 1 : -1, box = $('S' + sl + 'b');
+    box.style.transform = `scale(${lerp(1.7, 1, s) + u * 0.07}) rotate(${dir * lerp(7, 3, s)}deg)`;
+    box.querySelectorAll('.echo').forEach((e, i) => { e.style.transform = `translateX(${(i % 2 ? 1 : -1) * (90 + u * 160)}px)`; });
   }
   if (sc === 'B') {
-    const u = t - TB, s = spring(u, 2.4, 0.66);
-    $('b-logo').style.transform = `scale(${lerp(1.9, 1, s) + u * 0.012}) rotate(${(1 - s) * -5}deg)`;
-    rise('b1', t, TB + 0.45); rise('b2', t, TB + 0.65);
-    $('b-corner').style.transform = `translate(${(1 - expo(pr(u, 0.2, 1.1))) * 700 - u * 14}px, ${(1 - expo(pr(u, 0.2, 1.1))) * 500}px)`;
+    const u = t - TB, s = spring(u, 3.2, 0.62);
+    $('b-logo').style.transform = `scale(${lerp(2.2, 1, s) + u * 0.02}) rotate(${(1 - s) * -6}deg)`;
+    rise('b1', t, TB + 0.3); rise('b2', t, TB + 0.45);
+    bars('b-bars', lerp(2300, 1670, expo(pr(u, 0.1, 0.8))) - u * 60);
   }
   if (sc === 'C') {
-    rise('c-h', t, TC + 0.05); rise('c-s', t, TC + 0.3);
-    phone('c-phone', t, TC + 0.15, TD, 1);
-    $('c-img').style.transform = `translateY(${-io(pr(t, TC + 1.1, 2.4)) * 180}px)`;
-    pop('c-t1', t, TC + 1.0, -6, 0); pop('c-t2', t, TC + 1.5, 5, 2); pop('c-t3', t, TC + 2.0, -4, 4);
+    const u = t - TC; whip('C', u);
+    rise('c-h', t, TC + 0.04); rise('c-s', t, TC + 0.2);
+    $('c-m').style.transform = `translateX(${-u * 330}px)`;
+    phone('c-phone', t, TC + 0.05, 1);
+    $('c-img').style.transform = `translateY(${-io(pr(t, TC + 0.7, 1.7)) * 180}px)`;
+    pop('c-t1', t, TC + 0.6, -6, 0); pop('c-t2', t, TC + 0.8, 5, 2); pop('c-t3', t, TC + 1.0, -4, 4);
   }
   if (sc === 'D') {
-    rise('d-h', t, TD + 0.12); rise('d-s', t, TD + 0.35);
-    phone('d-phone', t, TD + 0.15, TE, -1);
-    $('d-img').style.transform = `translateY(${-io(pr(t, TD + 1.1, 2.4)) * 158}px)`;
-    pop('d-o1', t, TD + 1.0, -7, 0); pop('d-o2', t, TD + 1.5, 6, 2); pop('d-o3', t, TD + 2.0, -5, 4);
+    const u = t - TD; whip('D', u);
+    rise('d-h', t, TD + 0.1); rise('d-s', t, TD + 0.26);
+    $('d-m').style.transform = `translateX(${-900 + u * 330}px)`;
+    phone('d-phone', t, TD + 0.08, -1);
+    $('d-img').style.transform = `translateY(${-io(pr(t, TD + 0.7, 1.7)) * 158}px)`;
+    pop('d-o1', t, TD + 0.6, -7, 0); pop('d-o2', t, TD + 0.8, 6, 2); pop('d-o3', t, TD + 1.0, -5, 4);
   }
   if (sc === 'E') {
-    rise('e-h', t, TE + 0.12); rise('e-s', t, TE + 0.35);
-    phone('e-phone', t, TE + 0.15, TF1 + 9, 1);
-    const s = spring(t - (TE + 1.0), 2.4, 0.72), c = $('e-card');
-    c.style.opacity = t >= TE + 1.0 ? 1 : 0;
-    c.style.transform = `translateY(${(1 - s) * 420 + Math.sin(t * 1.6) * 6}px) rotate(${lerp(-5, -2, s)}deg)`;
-    const k = expo(pr(t, TE + 1.5, 1.4));
+    const u = t - TE; whip('E', u);
+    rise('e-h', t, TE + 0.1); rise('e-s', t, TE + 0.26);
+    phone('e-phone', t, TE + 0.08, 1);
+    const s = spring(u - 0.5, 3, 0.68), c = $('e-card');
+    c.style.opacity = u >= 0.5 ? 1 : 0;
+    c.style.transform = `translateY(${(1 - s) * 520 + Math.sin(t * 2.2) * 6}px) rotate(${lerp(-6, -2, s)}deg)`;
+    const k = expo(pr(t, TE + 0.8, 1.2));
     $('e-bar').style.width = (k * 70) + '%';           /* 140 / 200, as on the level screen */
     $('e-pts').textContent = Math.round(k * 306).toFixed(0) + '.00';
   }
-  for (const [n, t0] of [[1, TF1], [2, TF2], [3, TF3]]) if (sc === 'F' + n) {
-    const u = t - t0, s = spring(u, 3.4, 0.6);
-    $('f' + n).style.transform = `scale(${lerp(1.5, 1, s) + u * 0.03}) rotate(${lerp(-7, -3, s)}deg)`;
-    $('f' + n).style.transformOrigin = '45% 50%';
-  }
   if (sc === 'G') {
-    const u = t - TG, s = spring(u - 0.05, 2.2, 0.7);
-    $('g-logo').style.transform = `scale(${lerp(0.4, 1, s) + u * 0.006})`;
-    $('g-logo').style.opacity = clamp(u / 0.12);
-    rise('g-h', t, TG + 0.45); rise('g-s', t, TG + 0.7);
-    const b = spring(u - 1.0, 3, 0.62);
-    $('g-btn').style.transform = `translateX(-50%) scale(${Math.max(0.001, b) * (1 + 0.02 * Math.sin(Math.max(0, u - 1.6) * 4))})`;
-    $('g-btn').style.opacity = u >= 1.0 ? 1 : 0;
-    $('g-foot').style.opacity = 0.55 * pr(u, 1.5, 0.5);
-    $('g-corner').style.transform = `translate(${(1 - expo(pr(u, 0.3, 1.2))) * 800 - u * 10}px, ${(1 - expo(pr(u, 0.3, 1.2))) * 600}px)`;
+    const u = t - TG, s = spring(u - 0.03, 3, 0.66);
+    $('g-logo').style.transform = `scale(${lerp(0.3, 1, s) + u * 0.008})`;
+    $('g-logo').style.opacity = clamp(u / 0.08);
+    rise('g-h', t, TG + 0.3); rise('g-s', t, TG + 0.45);
+    const b = spring(u - 0.8, 3.6, 0.6);
+    $('g-btn').style.transform = `scale(${Math.max(0.001, b) * (1 + 0.025 * Math.sin(Math.max(0, u - 1.2) * 7.85))})`;
+    $('g-btn').style.opacity = u >= 0.8 ? 1 : 0;
+    $('g-foot').style.opacity = 0.55 * pr(u, 1.1, 0.4);
+    bars('g-bars', lerp(2400, 1250, expo(pr(u, 0.05, 0.9))) - u * 18);
+    phone('g-p1', t, TG + 0.10, 1, 0.6, -9, 0); phone('g-p2', t, TG + 0.22, 1, 0.68, 0, 0); phone('g-p3', t, TG + 0.34, 1, 0.6, 9, 0);
   }
 }
 window.seek = async t => render(t);
 window.OKS_TIMELINE = { TOTAL, FPS };
 
-/* fit display lines to a target width once the brand font is in */
 async function init() {
+  /* build the full-screen word slams */
+  SLAMS.forEach(([, , bg, fg, word], i) => {
+    $('slams').insertAdjacentHTML('beforeend', `<div class="scene slam" id="S${i}" style="background:${bg};color:${fg}"><div class="box d" id="S${i}b"><div class="w"><span data-fit="1560" data-max="400">${word}</span></div></div></div>`);
+  });
+  for (const [id, w] of [['c-m', 'Casino'], ['d-m', 'Sportsbook']]) $(id).textContent = (w + ' \u00b7 ').repeat(8);
   await document.fonts.load('italic 900 100px Archivo'); await document.fonts.load('600 40px Archivo'); await document.fonts.load('300 40px Archivo'); await document.fonts.ready;
   await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
   document.querySelectorAll('[data-fit]').forEach(el => {
     el.style.display = 'inline-block'; el.style.fontSize = '100px';
-    const fs = Math.min(100 * el.dataset.fit / el.getBoundingClientRect().width, +el.dataset.max || 1e4);
-    el.style.fontSize = fs + 'px';
+    el.style.fontSize = Math.min(100 * el.dataset.fit / el.getBoundingClientRect().width, +el.dataset.max || 1e4) + 'px';
   });
-  /* slam scenes: outlined echo rows above and below the solid word */
-  for (const n of [1, 2, 3]) { const box = $('f' + n), main = box.firstElementChild;
-    for (const k of [-3, -2, -1, 1, 2, 3]) { const c = main.cloneNode(true); c.removeAttribute('data-fit');
-      Object.assign(c.style, { position: 'absolute', left: (k % 2 ? 70 : -70) + 'px', top: (k * 0.93) + 'em', color: 'transparent', webkitTextStroke: '3px ' + getComputedStyle(box).color, opacity: 0.55 - Math.abs(k) * 0.12 });
-      const w = document.createElement('span'); w.style.cssText = 'position:absolute;left:0;top:0;color:inherit'; w.appendChild(c); box.appendChild(w); c.style.color = 'transparent'; } }
+  /* outlined echo rows above and below each slam word */
+  document.querySelectorAll('.slam .w').forEach(w => { const main = w.firstElementChild, ink = getComputedStyle(w).color;
+    for (const k of [-2, -1, 1, 2]) { const c = main.cloneNode(true); c.className = 'echo';
+      Object.assign(c.style, { position: 'absolute', left: '0', top: (k * 0.93) + 'em', color: 'transparent', webkitTextStroke: '3px ' + ink, opacity: 0.5 - Math.abs(k) * 0.14 }); w.appendChild(c); } });
   render(0); window.ready = true;
   if (!location.search.includes('export')) {
-    const fit = () => { $('stage').style.transform = `scale(${Math.min(innerWidth / 1080, innerHeight / 1920)})`; };
+    const fit = () => { $('stage').style.transform = `scale(${Math.min(innerWidth / W, innerHeight / H)})`; };
     fit(); addEventListener('resize', fit);
     let playing = true, t = +(new URLSearchParams(location.search).get('t') || 0), last = null;
     const loop = now => { if (last != null && playing) t = (t + (now - last) / 1000) % (TOTAL + 0.5); last = now; render(t); $('hud').textContent = t.toFixed(2) + 's  ·  space play/pause · ←/→ frame · R replay'; requestAnimationFrame(loop); };

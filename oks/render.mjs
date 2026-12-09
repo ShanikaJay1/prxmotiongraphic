@@ -17,7 +17,7 @@ const server = createServer(async (req, res) => {
   catch { res.writeHead(404).end(); }
 }).listen(0);
 const browser = await chromium.launch({ args: ['--font-render-hinting=none', '--force-color-profile=srgb'] });
-const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
 page.on('pageerror', e => console.error('PAGE ERROR', e.message));
 await page.goto(`http://127.0.0.1:${server.address().port}/index.html?export`, { waitUntil: 'networkidle' });
 await page.waitForFunction(() => window.ready === true);

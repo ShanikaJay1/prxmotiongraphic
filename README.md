@@ -41,4 +41,4 @@ The hits carry upper harmonics so they still read on phone speakers.
 
 ## Other films
 
-- `oks/`: 24-second launch film for OKS (crypto casino and sportsbook). See `oks/README.md`.
+- `oks/`: 18-second launch film for OKS (crypto casino and sportsbook). See `oks/README.md`.
