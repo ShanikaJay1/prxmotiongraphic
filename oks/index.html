@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OKS Launch Film</title>
+<style>
+@font-face { font-family: 'Archivo'; font-style: italic; font-weight: 100 900; font-stretch: 62% 125%; src: url(assets/fonts/archivo-latin-wdth-italic.woff2) format('woff2'); }
+@font-face { font-family: 'Archivo'; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; src: url(assets/fonts/archivo-latin-wdth-normal.woff2) format('woff2'); }
+:root { --green: #23E484; --black: #141216; --white: #fff; --panel: #1f1e22; }
+html, body { margin: 0; background: #000; }
+body { display: grid; place-items: center; min-height: 100vh; overflow: hidden; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--black); color: var(--white); font-family: 'Archivo', sans-serif; transform-origin: center center; flex: none; }
+#cam, .scene, .fill { position: absolute; inset: 0; }
+.scene { visibility: hidden; overflow: hidden; perspective: 2600px; }
+.abs { position: absolute; }
+.d { font-style: italic; font-weight: 900; font-stretch: 112%; text-transform: uppercase; letter-spacing: -0.05em; line-height: 0.9; white-space: nowrap; }
+.mask { position: absolute; overflow: hidden; padding: 0.06em 0.12em 0.04em 0.02em; }
+.mask > span { display: inline-block; will-change: transform; }
+.sub { font-weight: 600; font-size: 46px; letter-spacing: -0.03em; white-space: nowrap; }
+.light { font-weight: 300; font-size: 44px; letter-spacing: -0.01em; white-space: nowrap; }
+.logo { -webkit-mask: url(assets/brand/logo.svg) center / contain no-repeat; mask: url(assets/brand/logo.svg) center / contain no-repeat; aspect-ratio: 768 / 288; }
+.bgstripes { position: absolute; inset: -400px; background: repeating-linear-gradient(108deg, transparent 0 150px, rgba(35,228,132,0.045) 150px 190px, transparent 190px 230px, rgba(35,228,132,0.03) 230px 250px); }
+.glow { position: absolute; width: 1500px; height: 1500px; left: -210px; top: 420px; border-radius: 50%; background: radial-gradient(closest-side, rgba(35,228,132,0.26), rgba(35,228,132,0)); }
+
+/* phone */
+.phone { position: absolute; left: 240px; top: 600px; width: 600px; height: 1180px; box-sizing: border-box; padding: 20px; border-radius: 76px; background: #09080a; border: 3px solid #34323a; box-shadow: 0 60px 120px rgba(0,0,0,0.6), 0 0 0 1px #000; transform-style: preserve-3d; }
+.phone .screen { width: 560px; height: 1140px; border-radius: 56px; overflow: hidden; background: var(--black); }
+.phone img { display: block; width: 560px; }
+
+/* chips */
+.tag { position: absolute; padding: 20px 38px 18px; border-radius: 999px; background: var(--green); color: var(--black); font-style: italic; font-weight: 900; font-stretch: 112%; font-size: 46px; letter-spacing: -0.04em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 24px 50px rgba(0,0,0,0.5); }
+.odd { position: absolute; width: 190px; height: 190px; border-radius: 34px; background: var(--panel); border: 3px solid var(--green); box-shadow: 0 24px 50px rgba(0,0,0,0.55); display: grid; place-content: center; text-align: center; }
+.odd small { font-weight: 600; font-size: 34px; color: rgba(255,255,255,0.65); }
+.odd b { font-weight: 800; font-size: 62px; letter-spacing: -0.03em; }
+.card { position: absolute; left: 90px; top: 1330px; width: 900px; box-sizing: border-box; padding: 44px 48px 48px; border-radius: 44px; background: var(--panel); border: 3px solid rgba(35,228,132,0.55); box-shadow: 0 40px 90px rgba(0,0,0,0.65); }
+.card .row { display: flex; justify-content: space-between; font-weight: 600; font-size: 40px; letter-spacing: -0.02em; }
+.card .bar { height: 18px; border-radius: 9px; background: #3a383f; margin: 26px 0 30px; overflow: hidden; }
+.card .bar i { display: block; height: 100%; border-radius: 9px; background: var(--green); width: 0; }
+.card .pts { font-weight: 800; font-size: 76px; letter-spacing: -0.03em; color: var(--green); font-variant-numeric: tabular-nums; }
+
+/* wipe */
+#wipe { position: absolute; top: -200px; left: 0; width: 2200px; height: 2320px; visibility: hidden; z-index: 50; }
+#wipe i { position: absolute; top: 0; bottom: 0; background: inherit; }
+.btn { position: absolute; padding: 30px 84px 26px; border-radius: 999px; background: var(--green); color: var(--black); font-weight: 800; font-stretch: 112%; font-size: 54px; letter-spacing: -0.02em; white-space: nowrap; }
+.corner { position: absolute; width: 900px; height: 900px; background: repeating-linear-gradient(108deg, transparent 0 60px, currentColor 60px 96px, transparent 96px 150px, currentColor 150px 170px, transparent 170px 240px); }
+#hud { position: fixed; left: 12px; bottom: 10px; font: 12px ui-monospace, monospace; color: #888; }
+</style>
+</head>
+<body>
+<div id="stage">
+ <div id="cam">
+
+  <!-- A · hook -->
+  <div class="scene" id="A">
+    <div class="bgstripes"></div>
+    <img class="abs" id="a-mark" src="assets/brand/mark.svg" style="left:80px;top:420px;width:170px">
+    <div class="mask d" style="left:72px;top:680px"><span id="a1" data-fit="900">Ready for</span></div>
+    <div class="mask d" style="left:72px;top:880px"><span id="a2" data-fit="900">your next</span></div>
+    <div class="mask d" style="left:72px;top:1080px;color:var(--green)"><span id="a3" data-fit="900" data-max="470">Win?</span></div>
+  </div>
+
+  <!-- B · logo -->
+  <div class="scene" id="B" style="background:var(--green);color:var(--black)">
+    <div class="corner" id="b-corner" style="right:-260px;bottom:-200px;color:#fff"></div>
+    <div class="logo abs" id="b-logo" style="left:110px;top:560px;width:860px;background:var(--black)"></div>
+    <div class="mask sub" style="left:0;top:940px;width:1080px;text-align:center;padding:0"><span id="b1" style="text-transform:uppercase;font-weight:800;font-stretch:112%">Crypto casino &amp; sportsbook</span></div>
+    <div class="mask light" style="left:0;top:1020px;width:1080px;text-align:center;padding:0"><span id="b2">Built for speed, fairness and rewards.</span></div>
+  </div>
+
+  <!-- C · casino -->
+  <div class="scene" id="C">
+    <div class="bgstripes"></div><div class="glow"></div>
+    <div class="mask d" style="left:72px;top:150px;color:var(--green)"><span id="c-h" data-fit="930">Casino</span></div>
+    <div class="mask sub" style="left:80px;top:430px"><span id="c-s">Slots. Baccarat. Roulette.</span></div>
+    <div class="phone" id="c-phone"><div class="screen"><img id="c-img" src="assets/ui/5@3x.png"></div></div>
+    <div class="tag" id="c-t1" style="left:44px;top:900px">Slots</div>
+    <div class="tag" id="c-t2" style="left:700px;top:1180px">Baccarat</div>
+    <div class="tag" id="c-t3" style="left:60px;top:1470px">Roulette</div>
+  </div>
+
+  <!-- D · sportsbook -->
+  <div class="scene" id="D">
+    <div class="bgstripes"></div><div class="glow"></div>
+    <div class="mask d" style="left:72px;top:190px;color:var(--green)"><span id="d-h" data-fit="930">Sportsbook</span></div>
+    <div class="mask sub" style="left:80px;top:430px"><span id="d-s">Soccer. Basketball. Volleyball.</span></div>
+    <div class="phone" id="d-phone"><div class="screen"><img id="d-img" src="assets/ui/3@3x.png"></div></div>
+    <div class="odd" id="d-o1" style="left:40px;top:1010px"><small>1</small><b>3.28</b></div>
+    <div class="odd" id="d-o2" style="left:850px;top:1230px"><small>X</small><b>3.59</b></div>
+    <div class="odd" id="d-o3" style="left:70px;top:1470px"><small>2</small><b>2.01</b></div>
+  </div>
+
+  <!-- E · rewards -->
+  <div class="scene" id="E">
+    <div class="bgstripes"></div><div class="glow"></div>
+    <div class="mask d" style="left:72px;top:160px;color:var(--green)"><span id="e-h" data-fit="930">Rewards</span></div>
+    <div class="mask sub" style="left:80px;top:430px"><span id="e-s">Levels. Loyalty points. Bonuses.</span></div>
+    <div class="phone" id="e-phone"><div class="screen"><img src="assets/ui/4@3x.png"></div></div>
+    <div class="card" id="e-card">
+      <div class="row"><span>2 Amateur</span><span>3 Gambler</span></div>
+      <div class="bar"><i id="e-bar"></i></div>
+      <div class="row" style="align-items:baseline"><span>Loyalty Points</span><span class="pts" id="e-pts">0</span></div>
+    </div>
+  </div>
+
+  <!-- F · three slams -->
+  <div class="scene" id="F1"><div class="abs d" id="f1" style="left:70px;top:780px;color:var(--green)"><span data-fit="940">Speed.</span></div></div>
+  <div class="scene" id="F2" style="background:var(--green);color:var(--black)"><div class="abs d" id="f2" style="left:70px;top:820px"><span data-fit="940">Fairness.</span></div></div>
+  <div class="scene" id="F3" style="background:#fff;color:var(--black)"><div class="abs d" id="f3" style="left:70px;top:820px"><span data-fit="940">Rewards.</span></div></div>
+
+  <!-- G · end card -->
+  <div class="scene" id="G">
+    <div class="bgstripes"></div>
+    <div class="corner" id="g-corner" style="right:-330px;top:-560px;color:var(--green)"></div>
+    <div class="logo abs" id="g-logo" style="left:170px;top:620px;width:740px;background:var(--green)"></div>
+    <div class="mask d" style="left:0;top:950px;width:1080px;text-align:center;padding-left:0;padding-right:0"><span id="g-h" data-fit="800">Play smarter</span></div>
+    <div class="mask light" style="left:0;top:1110px;width:1080px;text-align:center;padding:0"><span id="g-s">Crypto casino &amp; sportsbook</span></div>
+    <div class="btn" id="g-btn" style="left:540px;top:1280px">PLAY NOW</div>
+    <div class="abs light" id="g-foot" style="left:0;width:1080px;top:1790px;text-align:center;font-size:34px;font-weight:400;opacity:.55">18+ | Play responsibly</div>
+  </div>
+
+ </div>
+ <div id="wipe"><i style="left:-70px;width:34px"></i><i style="left:-150px;width:22px"></i><i style="left:-215px;width:10px"></i><i style="right:-70px;width:34px"></i><i style="right:-150px;width:22px"></i></div>
+</div>
+<div id="hud"></div>
+
+<script>
+/* ---- timeline constants (mirrored in sound.py) --------------------------- */
+const FPS = 60, TOTAL = 24.0, BEAT = 0.5;
+const TA = 0, TB = 2.5, TC = 5.0, TD = 9.0, TE = 13.0, TF1 = 16.5, TF2 = 17.5, TF3 = 18.5, TG = 19.5;
+
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const pr = (t, t0, d) => clamp((t - t0) / d);
+const expo = p => p >= 1 ? 1 : 1 - Math.pow(2, -10 * p);
+const io = p => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const inq = p => p * p * p;
+/* closed-form damped spring step response: 0 -> 1 */
+const spring = (t, f = 3, z = 0.74) => {
+  if (t <= 0) return 0;
+  const w = 2 * Math.PI * f, wd = w * Math.sqrt(1 - z * z);
+  return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t));
+};
+const show = (id, on) => { $(id).style.visibility = on ? 'visible' : 'hidden'; };
+const rise = (id, t, t0, d = 0.7) => { const p = expo(pr(t, t0, d)); $(id).style.transform = `translateY(${(1 - p) * 110}%) rotate(${(1 - p) * 4}deg)`; };
+const pop = (id, t, t0, rot = 0, bob = 0) => {
+  const s = spring(t - t0, 3.2, 0.62), el = $(id);
+  el.style.opacity = t >= t0 ? 1 : 0;
+  el.style.transform = `translateY(${Math.sin((t - t0) * 1.7 + bob) * 9}px) scale(${Math.max(0.001, s)}) rotate(${rot * (2 - s)}deg)`;
+};
+
+function wipe(t, tc, color, through) {
+  const w = $('wipe');
+  const d = through ? 0.8 : 0.42, t0 = through ? tc - d / 2 : tc - d;
+  if (t < t0 || t >= t0 + d || (!through && t >= tc)) return false;
+  const p = (t - t0) / d;
+  const L = through ? lerp(1500, -2700, io(p)) : lerp(1500, -560, inq(p) * 0.35 + p * 0.65);
+  w.style.visibility = 'visible'; w.style.background = color;
+  w.style.transform = `translateX(${L}px) skewX(-18deg)`;
+  return true;
+}
+
+function phone(id, t, t0, tz, side) {
+  const s = spring(t - t0, 1.9, 0.8), q = inq(pr(t, tz - 0.3, 0.3));
+  const fl = Math.sin((t - t0) * 1.3);
+  $(id).style.transform = `translate3d(${side * (1 - s) * 260 - side * q * 200}px, ${(1 - s) * 1500 + fl * 10 + q * 120}px, 0) rotateX(${lerp(26, 6, s)}deg) rotateY(${side * lerp(-34, -13, s) + fl * 1.5}deg) rotateZ(${side * lerp(8, 2.5, s)}deg) scale(${1 + (t - t0) * 0.006})`;
+}
+
+function render(t) {
+  t = clamp(t, 0, TOTAL);
+  const sc = t < TB ? 'A' : t < TC ? 'B' : t < TD ? 'C' : t < TE ? 'D' : t < TF1 ? 'E' : t < TF2 ? 'F1' : t < TF3 ? 'F2' : t < TG ? 'F3' : 'G';
+  for (const id of ['A', 'B', 'C', 'D', 'E', 'F1', 'F2', 'F3', 'G']) show(id, id === sc);
+
+  /* camera: beat punch after the drop, decays exponentially */
+  let punch = 0;
+  if (t >= TB && t < TG + 0.6) { const b = (t - TB) % BEAT; punch = 0.012 * Math.exp(-b * 9); }
+  $('cam').style.transform = `scale(${1 + punch})`;
+  document.querySelectorAll('.bgstripes').forEach(e => { e.style.transform = `translateX(${-(t * 26) % 250}px)`; });
+
+  /* wipes */
+  $('wipe').style.visibility = 'hidden';
+  wipe(t, TB, '#23E484', false) || wipe(t, TC, '#141216', false) || wipe(t, TD, '#23E484', true) || wipe(t, TE, '#23E484', true) || wipe(t, TG, '#141216', false);
+
+  if (sc === 'A') {
+    const s = spring(t - 0.05, 2.6, 0.7);
+    $('a-mark').style.transform = `scale(${Math.max(0.001, s)}) rotate(${(1 - s) * -24}deg)`;
+    rise('a1', t, 0.25); rise('a2', t, 0.5); rise('a3', t, 0.95, 0.8);
+    $('A').style.transform = `scale(${1 + t * 0.016})`;
+  }
+  if (sc === 'B') {
+    const u = t - TB, s = spring(u, 2.4, 0.66);
+    $('b-logo').style.transform = `scale(${lerp(1.9, 1, s) + u * 0.012}) rotate(${(1 - s) * -5}deg)`;
+    rise('b1', t, TB + 0.45); rise('b2', t, TB + 0.65);
+    $('b-corner').style.transform = `translate(${(1 - expo(pr(u, 0.2, 1.1))) * 700 - u * 14}px, ${(1 - expo(pr(u, 0.2, 1.1))) * 500}px)`;
+  }
+  if (sc === 'C') {
+    rise('c-h', t, TC + 0.05); rise('c-s', t, TC + 0.3);
+    phone('c-phone', t, TC + 0.15, TD, 1);
+    $('c-img').style.transform = `translateY(${-io(pr(t, TC + 1.1, 2.4)) * 180}px)`;
+    pop('c-t1', t, TC + 1.0, -6, 0); pop('c-t2', t, TC + 1.5, 5, 2); pop('c-t3', t, TC + 2.0, -4, 4);
+  }
+  if (sc === 'D') {
+    rise('d-h', t, TD + 0.12); rise('d-s', t, TD + 0.35);
+    phone('d-phone', t, TD + 0.15, TE, -1);
+    $('d-img').style.transform = `translateY(${-io(pr(t, TD + 1.1, 2.4)) * 158}px)`;
+    pop('d-o1', t, TD + 1.0, -7, 0); pop('d-o2', t, TD + 1.5, 6, 2); pop('d-o3', t, TD + 2.0, -5, 4);
+  }
+  if (sc === 'E') {
+    rise('e-h', t, TE + 0.12); rise('e-s', t, TE + 0.35);
+    phone('e-phone', t, TE + 0.15, TF1 + 9, 1);
+    const s = spring(t - (TE + 1.0), 2.4, 0.72), c = $('e-card');
+    c.style.opacity = t >= TE + 1.0 ? 1 : 0;
+    c.style.transform = `translateY(${(1 - s) * 420 + Math.sin(t * 1.6) * 6}px) rotate(${lerp(-5, -2, s)}deg)`;
+    const k = expo(pr(t, TE + 1.5, 1.4));
+    $('e-bar').style.width = (k * 70) + '%';           /* 140 / 200, as on the level screen */
+    $('e-pts').textContent = Math.round(k * 306).toFixed(0) + '.00';
+  }
+  for (const [n, t0] of [[1, TF1], [2, TF2], [3, TF3]]) if (sc === 'F' + n) {
+    const u = t - t0, s = spring(u, 3.4, 0.6);
+    $('f' + n).style.transform = `scale(${lerp(1.5, 1, s) + u * 0.03}) rotate(${lerp(-7, -3, s)}deg)`;
+    $('f' + n).style.transformOrigin = '45% 50%';
+  }
+  if (sc === 'G') {
+    const u = t - TG, s = spring(u - 0.05, 2.2, 0.7);
+    $('g-logo').style.transform = `scale(${lerp(0.4, 1, s) + u * 0.006})`;
+    $('g-logo').style.opacity = clamp(u / 0.12);
+    rise('g-h', t, TG + 0.45); rise('g-s', t, TG + 0.7);
+    const b = spring(u - 1.0, 3, 0.62);
+    $('g-btn').style.transform = `translateX(-50%) scale(${Math.max(0.001, b) * (1 + 0.02 * Math.sin(Math.max(0, u - 1.6) * 4))})`;
+    $('g-btn').style.opacity = u >= 1.0 ? 1 : 0;
+    $('g-foot').style.opacity = 0.55 * pr(u, 1.5, 0.5);
+    $('g-corner').style.transform = `translate(${(1 - expo(pr(u, 0.3, 1.2))) * 800 - u * 10}px, ${(1 - expo(pr(u, 0.3, 1.2))) * 600}px)`;
+  }
+}
+window.seek = async t => render(t);
+window.OKS_TIMELINE = { TOTAL, FPS };
+
+/* fit display lines to a target width once the brand font is in */
+async function init() {
+  await document.fonts.load('italic 900 100px Archivo'); await document.fonts.load('600 40px Archivo'); await document.fonts.load('300 40px Archivo'); await document.fonts.ready;
+  await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+  document.querySelectorAll('[data-fit]').forEach(el => {
+    el.style.display = 'inline-block'; el.style.fontSize = '100px';
+    const fs = Math.min(100 * el.dataset.fit / el.getBoundingClientRect().width, +el.dataset.max || 1e4);
+    el.style.fontSize = fs + 'px';
+  });
+  /* slam scenes: outlined echo rows above and below the solid word */
+  for (const n of [1, 2, 3]) { const box = $('f' + n), main = box.firstElementChild;
+    for (const k of [-3, -2, -1, 1, 2, 3]) { const c = main.cloneNode(true); c.removeAttribute('data-fit');
+      Object.assign(c.style, { position: 'absolute', left: (k % 2 ? 70 : -70) + 'px', top: (k * 0.93) + 'em', color: 'transparent', webkitTextStroke: '3px ' + getComputedStyle(box).color, opacity: 0.55 - Math.abs(k) * 0.12 });
+      const w = document.createElement('span'); w.style.cssText = 'position:absolute;left:0;top:0;color:inherit'; w.appendChild(c); box.appendChild(w); c.style.color = 'transparent'; } }
+  render(0); window.ready = true;
+  if (!location.search.includes('export')) {
+    const fit = () => { $('stage').style.transform = `scale(${Math.min(innerWidth / 1080, innerHeight / 1920)})`; };
+    fit(); addEventListener('resize', fit);
+    let playing = true, t = +(new URLSearchParams(location.search).get('t') || 0), last = null;
+    const loop = now => { if (last != null && playing) t = (t + (now - last) / 1000) % (TOTAL + 0.5); last = now; render(t); $('hud').textContent = t.toFixed(2) + 's  ·  space play/pause · ←/→ frame · R replay'; requestAnimationFrame(loop); };
+    addEventListener('keydown', e => { if (e.code === 'Space') playing = !playing; if (e.key === 'ArrowRight') t += 1 / FPS; if (e.key === 'ArrowLeft') t = Math.max(0, t - 1 / FPS); if (e.key === 'r') t = 0; });
+    requestAnimationFrame(loop);
+  }
+}
+init();
+</script>
+</body>
+</html>

@@ -38,3 +38,7 @@ Everything is synthesised; there are no samples and no licensing to clear. It fo
 | 25s | A swell into the end card, then a warm hit and a D-major bell resolve. |
 
 The hits carry upper harmonics so they still read on phone speakers.
+
+## Other films
+
+- `oks/`: 24-second launch film for OKS (crypto casino and sportsbook). See `oks/README.md`.
