@@ -42,3 +42,4 @@ The hits carry upper harmonics so they still read on phone speakers.
 ## Other films
 
 - `oks/`: 18-second launch film for OKS (crypto casino and sportsbook). See `oks/README.md`.
+- `clearline/`: 36-second brand film for Clearline Capital. See `clearline/README.md`.

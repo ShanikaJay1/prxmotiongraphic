@@ -2,3 +2,5 @@ out/*.png
 node_modules/
 oks/out/*.png
 oks/out/seg-*
+clearline/out/*.png
+clearline/out/seg-*
