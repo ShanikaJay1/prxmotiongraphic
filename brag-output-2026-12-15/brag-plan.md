@@ -1,7 +1,7 @@
 # Brag plan — shanjaydesign.com (v9)
 
 **Angle:** the work, wall-to-wall. No title, no case-study framing: four skills (Branding, Website, Product, Motion) shown as neat, uncropped, real assets on a black grid that mirrors the site (Inter, 16px cards, #1F1F1F borders, #0099FF pill).
-**Format:** 1080×1080, 22s, 30fps, silent.
+**Format:** 1080×1080, 19s, 30fps, silent. v10: faster cuts (0.46s logo slams, scrolling site columns, sliding app rows, reel carousel).
 
 ## Storyboard
 1. 0.0–3.6s Branding I — six logo marks as colour-block tiles (OKS, Drift, Polarity, SiteSync, Clearline, Jack the Barber).

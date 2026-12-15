@@ -1,33 +1,51 @@
 <template>
 <style>
-#root{position:absolute;inset:0;background:#000;overflow:hidden;font-family:Inter,sans-serif}
-#root .bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 38%,#753FE42e 0%,#0000 70%),radial-gradient(ellipse 60% 45% at 85% 100%,#753FE41f 0%,#0000 70%),#050505}
-#root .pills{position:absolute;left:40px;top:34px;display:flex;gap:10px}
-#root .pill{font-weight:600;font-size:28px;letter-spacing:-.01em;color:#8a8a8a;border:1px solid #2a2a2a;border-radius:999px;padding:9px 24px;background:#0d0d0d}
+#root{position:absolute;inset:0;background:#050505;overflow:hidden;font-family:Inter,sans-serif}
+#root .bg{position:absolute;inset:0;background:radial-gradient(ellipse 75% 60% at 50% 40%,#8D060633 0%,#0000 72%),#050505}
+#root .pills{position:absolute;left:40px;top:30px;display:flex;gap:10px;z-index:50}
+#root .pill{font-weight:600;font-size:28px;color:#9a9a9a;border:1px solid #2a2a2a;border-radius:999px;padding:9px 24px;background:#0d0d0dee}
 #root .pill.on{background:#0099FF;border-color:#0099FF;color:#fff}
+#root .abs{position:absolute}
 #root .tile{position:absolute;border-radius:14px;overflow:hidden;border:1px solid #1f1f1f;background:#0b0b0b}
 #root .tile img,#root .tile video{position:absolute;inset:0;width:100%;height:100%;display:block}
 </style>
-<div id="root" data-composition-id="s4" data-width="1080" data-height="1080">
+<div id="root" data-composition-id="s4" data-width="1080" data-height="1080" data-layout-allow-overflow>
 <div class="bg"></div>
-<div id="s4-stage" style="position:absolute;inset:0">
-<div id="s4-pills" class="pills"><span class="pill">Branding</span><span class="pill">Website</span><span class="pill on">Product</span><span class="pill">Motion</span></div>
-<div id="s4-t0" class="tile" style="left:104.2px;top:124.0px;width:497.0px;height:226.7px"><img src="assets/img/ps-home.jpg" alt=""></div><div id="s4-t1" class="tile" style="left:613.1px;top:124.0px;width:362.7px;height:226.7px"><img src="assets/img/prx5-d-lohome.jpg" alt=""></div><div id="s4-t2" class="tile" style="left:101.8px;top:362.7px;width:179.0px;height:359.5px"><img src="assets/img/g-ui-09.webp" alt=""></div><div id="s4-t3" class="tile" style="left:292.9px;top:362.7px;width:152.5px;height:359.5px"><img src="assets/img/g-ui-12.webp" alt=""></div><div id="s4-t4" class="tile" style="left:457.4px;top:362.7px;width:165.3px;height:359.5px"><img src="assets/img/g-ui-18.webp" alt=""></div><div id="s4-t5" class="tile" style="left:634.7px;top:362.7px;width:165.3px;height:359.5px"><img src="assets/img/g-ui-20.webp" alt=""></div><div id="s4-t6" class="tile" style="left:812.0px;top:362.7px;width:166.1px;height:359.5px"><img src="assets/img/pm-home.jpg" alt=""></div><div id="s4-t7" class="tile" style="left:104.2px;top:734.1px;width:365.3px;height:309.0px"><img src="assets/img/g-ui-02.webp" alt=""></div><div id="s4-t8" class="tile" style="left:481.5px;top:734.1px;width:494.4px;height:309.0px"><img src="assets/img/prx5-d-wallet.jpg" alt=""></div>
-</div>
+<div id="s4-track" class="abs" style="left:0;top:0;width:1080px;height:1080px"><div id="s4-r0" class="tile" style="left:236px;top:0;width:608px;height:1080px;border-radius:0;border:none"><video id="s4-v0" class="clip" data-start="0" data-duration="3.30" data-media-start="0.0" muted playsinline src="assets/vid/g-mo-02.mp4"></video></div>
+<div id="s4-r1" class="tile" style="left:874px;top:0;width:608px;height:1080px;border-radius:0;border:none"><video id="s4-v1" class="clip" data-start="0" data-duration="3.30" data-media-start="1.2" muted playsinline src="assets/vid/g-mo-05.mp4"></video></div>
+<div id="s4-r2" class="tile" style="left:1512px;top:0;width:608px;height:1080px;border-radius:0;border:none"><video id="s4-v2" class="clip" data-start="0" data-duration="3.30" data-media-start="2.4" muted playsinline src="assets/vid/g-mo-09.mp4"></video></div>
+<div id="s4-r3" class="tile" style="left:2150px;top:0;width:608px;height:1080px;border-radius:0;border:none"><video id="s4-v3" class="clip" data-start="0" data-duration="3.30" data-media-start="3.5999999999999996" muted playsinline src="assets/vid/g-mo-11.mp4"></video></div>
+<div id="s4-r4" class="tile" style="left:2788px;top:0;width:608px;height:1080px;border-radius:0;border:none"><video id="s4-v4" class="clip" data-start="0" data-duration="3.30" data-media-start="4.8" muted playsinline src="assets/vid/g-mo-08.mp4"></video></div></div>
+<div id="s4-lb" class="abs" style="inset:0;z-index:10;opacity:0;background:#050505"></div>
+<div id="s4-w0" class="abs" style="inset:0;z-index:11;background:#23E48422;opacity:0"><div class="tile" style="left:40px;top:259px;width:1000px;height:562px"><video id="s4-wv0" class="clip" data-start="3.30" data-duration="0.7" data-media-start="2" muted playsinline src="assets/vid/g-mo-14.mp4"></video></div></div>
+<div id="s4-w1" class="abs" style="inset:0;z-index:12;background:#F1285222;opacity:0"><div class="tile" style="left:40px;top:259px;width:1000px;height:562px"><video id="s4-wv1" class="clip" data-start="4.00" data-duration="0.7" data-media-start="4" muted playsinline src="assets/vid/g-mo-13.mp4"></video></div></div>
+<div id="s4-w2" class="abs" style="inset:0;z-index:13;background:#5AA8CD22;opacity:0"><div class="tile" style="left:40px;top:259px;width:1000px;height:562px"><video id="s4-wv2" class="clip" data-start="4.70" data-duration="0.7" data-media-start="6" muted playsinline src="assets/vid/g-mo-12.mp4"></video></div></div>
+<div id="s4-pills" class="pills"><span class="pill">Branding</span><span class="pill">Website</span><span class="pill">Product</span><span class="pill on">Motion</span></div>
 </div>
 <script>
 const tl = gsap.timeline({paused:true});
-tl.fromTo("#s4-t0",{opacity:0,x:-40,y:0,scale:.96,filter:"blur(10px)"},{opacity:1,x:0,y:0,scale:1,filter:"blur(0px)",duration:.7,ease:"expo.out"},0.15);
-tl.fromTo("#s4-t1",{opacity:0,x:40,y:0,scale:.96,filter:"blur(10px)"},{opacity:1,x:0,y:0,scale:1,filter:"blur(0px)",duration:.7,ease:"expo.out"},0.22);
-tl.fromTo("#s4-t2",{opacity:0,x:0,y:40,scale:.96,filter:"blur(10px)"},{opacity:1,x:0,y:0,scale:1,filter:"blur(0px)",duration:.7,ease:"expo.out"},0.29);
-tl.fromTo("#s4-t3",{opacity:0,x:0,y:-40,scale:.96,filter:"blur(10px)"},{opacity:1,x:0,y:0,scale:1,filter:"blur(0px)",duration:.7,ease:"expo.out"},0.36);
-tl.fromTo("#s4-t4",{opacity:0,x:-40,y:0,scale:.96,filter:"blur(10px)"},{opacity:1,x:0,y:0,scale:1,filter:"blur(0px)",duration:.7,ease:"expo.out"},0.43);
-tl.fromTo("#s4-t5",{opacity:0,x:40,y:0,scale:.96,filter:"blur(10px)"},{opacity:1,x:0,y:0,scale:1,filter:"blur(0px)",duration:.7,ease:"expo.out"},0.50);
-tl.fromTo("#s4-t6",{opacity:0,x:0,y:40,scale:.96,filter:"blur(10px)"},{opacity:1,x:0,y:0,scale:1,filter:"blur(0px)",duration:.7,ease:"expo.out"},0.57);
-tl.fromTo("#s4-t7",{opacity:0,x:0,y:-40,scale:.96,filter:"blur(10px)"},{opacity:1,x:0,y:0,scale:1,filter:"blur(0px)",duration:.7,ease:"expo.out"},0.64);
-tl.fromTo("#s4-t8",{opacity:0,x:-40,y:0,scale:.96,filter:"blur(10px)"},{opacity:1,x:0,y:0,scale:1,filter:"blur(0px)",duration:.7,ease:"expo.out"},0.71);
-tl.fromTo("#s4-pills",{opacity:0,y:-14},{opacity:1,y:0,duration:.5,ease:"power3.out"},0);
-tl.to("#s4-stage",{opacity:0,filter:"blur(8px)",duration:.26,ease:"power3.in"},3.12);
+tl.fromTo("#s4-pills",{opacity:0,y:-14},{opacity:1,y:0,duration:.35,ease:"power3.out"},0);
+tl.fromTo("#s4-track",{x:80,opacity:0},{x:0,opacity:1,duration:.4,ease:"expo.out"},0);
+tl.to("#s4-track",{x:-638,duration:.38,ease:"power3.inOut"},0.40);
+tl.to("#s4-track",{x:-1276,duration:.38,ease:"power3.inOut"},1.10);
+tl.to("#s4-track",{x:-1914,duration:.38,ease:"power3.inOut"},1.80);
+tl.to("#s4-track",{x:-2552,duration:.38,ease:"power3.inOut"},2.50);
+tl.fromTo("#s4-r0",{opacity:.35},{opacity:1,duration:.2},0.60);
+tl.to("#s4-r0",{opacity:.35,duration:.2},0.55);
+tl.fromTo("#s4-r1",{opacity:.35},{opacity:1,duration:.2},0.60);
+tl.to("#s4-r1",{opacity:.35,duration:.2},1.25);
+tl.fromTo("#s4-r2",{opacity:.35},{opacity:1,duration:.2},1.30);
+tl.to("#s4-r2",{opacity:.35,duration:.2},1.95);
+tl.fromTo("#s4-r3",{opacity:.35},{opacity:1,duration:.2},2.00);
+tl.to("#s4-r3",{opacity:.35,duration:.2},2.65);
+tl.fromTo("#s4-r4",{opacity:.35},{opacity:1,duration:.2},2.70);
+tl.fromTo("#s4-w0",{opacity:0,x:120,scale:1.06},{opacity:1,x:0,scale:1,duration:.3,ease:"expo.out"},3.30);
+tl.to("#s4-w0",{opacity:0,duration:.12},3.92);
+tl.fromTo("#s4-w1",{opacity:0,x:-120,scale:1.06},{opacity:1,x:0,scale:1,duration:.3,ease:"expo.out"},4.00);
+tl.to("#s4-w1",{opacity:0,duration:.12},4.62);
+tl.fromTo("#s4-w2",{opacity:0,x:120,scale:1.06},{opacity:1,x:0,scale:1,duration:.3,ease:"expo.out"},4.70);
+tl.to("#s4-lb",{opacity:1,duration:.2},3.25);
+tl.to("#s4-w2",{opacity:0,duration:.2,ease:"power3.in"},5.18);
 window.__timelines["s4"] = tl;
 </script>
 </template>

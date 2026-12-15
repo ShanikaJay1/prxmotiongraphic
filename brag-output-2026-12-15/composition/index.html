@@ -1,8 +1,5 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=1080, height=1080">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1080">
 <script src="assets/vendor/gsap.min.js"></script>
 <style>
 @font-face{font-family:Inter;font-weight:600;src:url(assets/fonts/Inter-600.woff2) format("woff2")}
@@ -14,33 +11,22 @@ html,body{width:1080px;height:1080px;overflow:hidden;background:#000;font-family
 #dots{position:absolute;left:0;right:0;top:330px;display:flex;justify-content:center;gap:16px}
 .dot{width:36px;height:36px;border-radius:50%;display:block}
 #line{position:absolute;left:0;right:0;top:420px;text-align:center;color:#fff;font-weight:900;font-size:100px;letter-spacing:-.04em}
-#chip{position:absolute;left:50%;top:620px;transform:translateX(-50%);background:#0099FF;color:#fff;font-weight:800;font-size:44px;letter-spacing:-.02em;padding:22px 46px;border-radius:999px;white-space:nowrap}
+#chip{position:absolute;left:50%;top:620px;transform:translateX(-50%);background:#0099FF;color:#fff;font-weight:800;font-size:44px;padding:22px 46px;border-radius:999px;white-space:nowrap}
 #who{position:absolute;left:0;right:0;top:760px;text-align:center;color:#8a8a8a;font-weight:600;font-size:28px}
-</style>
-</head>
-<body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="22.0" data-width="1080" data-height="1080">
-<div id="s1" data-composition-id="s1" data-composition-src="compositions/s1.html" data-start="0.00" data-duration="3.6" data-track-index="1" data-width="1080" data-height="1080"></div>
-<div id="s2" data-composition-id="s2" data-composition-src="compositions/s2.html" data-start="3.60" data-duration="3.6" data-track-index="1" data-width="1080" data-height="1080"></div>
-<div id="s3" data-composition-id="s3" data-composition-src="compositions/s3.html" data-start="7.20" data-duration="3.4" data-track-index="1" data-width="1080" data-height="1080"></div>
-<div id="s4" data-composition-id="s4" data-composition-src="compositions/s4.html" data-start="10.60" data-duration="3.4" data-track-index="1" data-width="1080" data-height="1080"></div>
-<div id="s5" data-composition-id="s5" data-composition-src="compositions/s5.html" data-start="14.00" data-duration="5.6" data-track-index="1" data-width="1080" data-height="1080"></div>
-<div id="end" class="clip" data-start="19.60" data-duration="2.4" data-track-index="2">
-  <div id="dots"><i class="dot" style="background:#23E484"></i><i class="dot" style="background:#F12852"></i><i class="dot" style="background:#F46D37"></i><i class="dot" style="background:#8D0606"></i><i class="dot" style="background:#5AA8CD"></i><i class="dot" style="background:#753FE4"></i><i class="dot" style="background:#4D79D1"></i><i class="dot" style="background:#B4DA68"></i></div>
-  <div id="line">Design that ships.</div>
-  <div id="chip">shanjaydesign.com</div>
-  <div id="who">Shan Jay · Product Designer, Sydney</div>
-</div>
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="19.22" data-width="1080" data-height="1080">
+<div id="s1" data-composition-id="s1" data-composition-src="compositions/s1.html" data-start="0.00" data-duration="5.62" data-track-index="1" data-width="1080" data-height="1080"></div>
+<div id="s2" data-composition-id="s2" data-composition-src="compositions/s2.html" data-start="5.62" data-duration="3.0" data-track-index="1" data-width="1080" data-height="1080"></div>
+<div id="s3" data-composition-id="s3" data-composition-src="compositions/s3.html" data-start="8.62" data-duration="3.0" data-track-index="1" data-width="1080" data-height="1080"></div>
+<div id="s4" data-composition-id="s4" data-composition-src="compositions/s4.html" data-start="11.62" data-duration="5.4" data-track-index="1" data-width="1080" data-height="1080"></div>
+<div id="end" class="clip" data-start="17.02" data-duration="2.2" data-track-index="2"><div id="dots"><i class="dot" style="background:#23E484"></i><i class="dot" style="background:#F12852"></i><i class="dot" style="background:#F46D37"></i><i class="dot" style="background:#8D0606"></i><i class="dot" style="background:#5AA8CD"></i><i class="dot" style="background:#753FE4"></i><i class="dot" style="background:#4D79D1"></i><i class="dot" style="background:#B4DA68"></i></div><div id="line">Design that ships.</div><div id="chip">shanjaydesign.com</div><div id="who">Shan Jay · Product Designer, Sydney</div></div>
 </div>
 <script>
 window.__timelines = window.__timelines || {};
-const tl = gsap.timeline({paused:true});
-const e = 19.60;
-tl.fromTo(".dot",{opacity:0,scale:.2,y:20},{opacity:1,scale:1,y:0,duration:.6,ease:"back.out(1.4)",stagger:.05},e+.05);
-tl.fromTo("#line",{opacity:0,filter:"blur(10px)"},{opacity:1,filter:"blur(0px)",duration:.5,ease:"power4.out"},e+.25);
-tl.fromTo("#chip",{opacity:0,y:20},{opacity:1,y:0,duration:.5,ease:"power3.out"},e+.5);
-tl.fromTo("#who",{opacity:0},{opacity:1,duration:.4},e+.7);
+const tl = gsap.timeline({paused:true}); const e=17.02;
+tl.fromTo(".dot",{opacity:0,scale:.2,y:20},{opacity:1,scale:1,y:0,duration:.5,ease:"back.out(1.4)",stagger:.04},e+.05);
+tl.fromTo("#line",{opacity:0,filter:"blur(10px)"},{opacity:1,filter:"blur(0px)",duration:.4,ease:"power4.out"},e+.2);
+tl.fromTo("#chip",{opacity:0,y:20},{opacity:1,y:0,duration:.4,ease:"power3.out"},e+.4);
+tl.fromTo("#who",{opacity:0},{opacity:1,duration:.3},e+.55);
 window.__timelines["main"] = tl;
-</script>
-</body>
-</html>
+</script></body></html>

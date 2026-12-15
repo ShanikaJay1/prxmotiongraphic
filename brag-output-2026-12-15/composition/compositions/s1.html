@@ -1,30 +1,57 @@
 <template>
 <style>
-#root{position:absolute;inset:0;background:#000;overflow:hidden;font-family:Inter,sans-serif}
-#root .bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 38%,#23E4842e 0%,#0000 70%),radial-gradient(ellipse 60% 45% at 85% 100%,#23E4841f 0%,#0000 70%),#050505}
-#root .pills{position:absolute;left:40px;top:34px;display:flex;gap:10px}
-#root .pill{font-weight:600;font-size:28px;letter-spacing:-.01em;color:#8a8a8a;border:1px solid #2a2a2a;border-radius:999px;padding:9px 24px;background:#0d0d0d}
+#root{position:absolute;inset:0;background:#050505;overflow:hidden;font-family:Inter,sans-serif}
+#root .bg{position:absolute;inset:0;background:radial-gradient(ellipse 75% 60% at 50% 40%,#23E48433 0%,#0000 72%),#050505}
+#root .pills{position:absolute;left:40px;top:30px;display:flex;gap:10px;z-index:50}
+#root .pill{font-weight:600;font-size:28px;color:#9a9a9a;border:1px solid #2a2a2a;border-radius:999px;padding:9px 24px;background:#0d0d0dee}
 #root .pill.on{background:#0099FF;border-color:#0099FF;color:#fff}
+#root .abs{position:absolute}
 #root .tile{position:absolute;border-radius:14px;overflow:hidden;border:1px solid #1f1f1f;background:#0b0b0b}
 #root .tile img,#root .tile video{position:absolute;inset:0;width:100%;height:100%;display:block}
 </style>
-<div id="root" data-composition-id="s1" data-width="1080" data-height="1080">
+<div id="root" data-composition-id="s1" data-width="1080" data-height="1080" data-layout-allow-overflow>
 <div class="bg"></div>
-<div id="s1-stage" style="position:absolute;inset:0">
+<div id="s1-L0" class="abs" style="inset:0;z-index:1;overflow:hidden"><img src="assets/img/g-br-12.webp" style="position:absolute;left:50%;top:50%;height:1080px;width:auto;transform:translate(-50%,-50%)" id="s1-Li0"></div>
+<div id="s1-L1" class="abs" style="inset:0;z-index:2;overflow:hidden"><img src="assets/img/g-br-18.webp" style="position:absolute;left:50%;top:50%;height:1080px;width:auto;transform:translate(-50%,-50%)" id="s1-Li1"></div>
+<div id="s1-L2" class="abs" style="inset:0;z-index:3;overflow:hidden"><img src="assets/img/g-br-15.webp" style="position:absolute;left:50%;top:50%;height:1080px;width:auto;transform:translate(-50%,-50%)" id="s1-Li2"></div>
+<div id="s1-L3" class="abs" style="inset:0;z-index:4;overflow:hidden"><img src="assets/img/g-br-16.webp" style="position:absolute;left:50%;top:50%;height:1080px;width:auto;transform:translate(-50%,-50%)" id="s1-Li3"></div>
+<div id="s1-L4" class="abs" style="inset:0;z-index:5;overflow:hidden"><img src="assets/img/g-br-13.webp" style="position:absolute;left:50%;top:50%;height:1080px;width:auto;transform:translate(-50%,-50%)" id="s1-Li4"></div>
+<div id="s1-L5" class="abs" style="inset:0;z-index:6;overflow:hidden"><img src="assets/img/g-br-14.webp" style="position:absolute;left:50%;top:50%;height:1080px;width:auto;transform:translate(-50%,-50%)" id="s1-Li5"></div>
+<div id="s1-L6" class="abs" style="inset:0;z-index:7;overflow:hidden"><img src="assets/img/g-br-17.webp" style="position:absolute;left:50%;top:50%;height:1080px;width:auto;transform:translate(-50%,-50%)" id="s1-Li6"></div>
+<div id="s1-grid" class="abs" style="inset:0;z-index:20;background:#050505;opacity:0"></div>
+<div id="s1-gridwrap" class="abs" style="inset:0;z-index:25"><div id="s1-g0" class="tile" style="left:40.0px;top:191.8px;width:386.8px;height:216.8px;z-index:25;opacity:0"><img src="assets/img/drift-badges.jpg"></div><div id="s1-g1" class="tile" style="left:436.8px;top:191.8px;width:603.2px;height:216.8px;z-index:25;opacity:0"><img src="assets/img/drift-bottles.jpg"></div><div id="s1-g2" class="tile" style="left:40.0px;top:418.6px;width:379.3px;height:179.3px;z-index:25;opacity:0"><img src="assets/img/pol-shapes.jpg"></div><div id="s1-g3" class="tile" style="left:429.3px;top:418.6px;width:421.4px;height:179.3px;z-index:25;opacity:0"><img src="assets/img/pol-posters.jpg"></div><div id="s1-g4" class="tile" style="left:860.7px;top:418.6px;width:179.3px;height:179.3px;z-index:25;opacity:0"><img src="assets/img/oksb-ico.png"></div><div id="s1-g5" class="tile" style="left:40.0px;top:607.9px;width:343.1px;height:194.1px;z-index:25;opacity:0"><img src="assets/img/clc-logos.jpg"></div><div id="s1-g6" class="tile" style="left:393.1px;top:607.9px;width:293.4px;height:194.1px;z-index:25;opacity:0"><img src="assets/img/ss-icons.jpg"></div><div id="s1-g7" class="tile" style="left:696.4px;top:607.9px;width:343.6px;height:194.1px;z-index:25;opacity:0"><img src="assets/img/wg-graphics.jpg"></div><div id="s1-g8" class="tile" style="left:40.0px;top:812.1px;width:448.8px;height:150.1px;z-index:25;opacity:0"><img src="assets/img/jtb-logos.jpg"></div><div id="s1-g9" class="tile" style="left:498.8px;top:812.1px;width:267.0px;height:150.1px;z-index:25;opacity:0"><img src="assets/img/psx-logos.jpg"></div><div id="s1-g10" class="tile" style="left:775.8px;top:812.1px;width:264.2px;height:150.1px;z-index:25;opacity:0"><img src="assets/img/wg-logos.jpg"></div></div>
 <div id="s1-pills" class="pills"><span class="pill on">Branding</span><span class="pill">Website</span><span class="pill">Product</span><span class="pill">Motion</span></div>
-<div id="s1-t0" class="tile" style="left:40.0px;top:153.2px;width:494.0px;height:277.9px"><img src="assets/img/g-br-12.webp" alt=""></div><div id="s1-t1" class="tile" style="left:546.0px;top:153.2px;width:494.0px;height:277.9px"><img src="assets/img/g-br-18.webp" alt=""></div><div id="s1-t2" class="tile" style="left:40.0px;top:443.1px;width:494.0px;height:277.9px"><img src="assets/img/g-br-15.webp" alt=""></div><div id="s1-t3" class="tile" style="left:546.0px;top:443.1px;width:494.0px;height:277.9px"><img src="assets/img/g-br-16.webp" alt=""></div><div id="s1-t4" class="tile" style="left:40.0px;top:732.9px;width:494.0px;height:277.9px"><img src="assets/img/g-br-13.webp" alt=""></div><div id="s1-t5" class="tile" style="left:546.0px;top:732.9px;width:494.0px;height:277.9px"><img src="assets/img/g-br-14.webp" alt=""></div>
-</div>
 </div>
 <script>
 const tl = gsap.timeline({paused:true});
-tl.fromTo("#s1-t0",{opacity:0,x:-40,y:0,scale:.96,filter:"blur(10px)"},{opacity:1,x:0,y:0,scale:1,filter:"blur(0px)",duration:.7,ease:"expo.out"},0.15);
-tl.fromTo("#s1-t1",{opacity:0,x:40,y:0,scale:.96,filter:"blur(10px)"},{opacity:1,x:0,y:0,scale:1,filter:"blur(0px)",duration:.7,ease:"expo.out"},0.22);
-tl.fromTo("#s1-t2",{opacity:0,x:0,y:40,scale:.96,filter:"blur(10px)"},{opacity:1,x:0,y:0,scale:1,filter:"blur(0px)",duration:.7,ease:"expo.out"},0.29);
-tl.fromTo("#s1-t3",{opacity:0,x:0,y:-40,scale:.96,filter:"blur(10px)"},{opacity:1,x:0,y:0,scale:1,filter:"blur(0px)",duration:.7,ease:"expo.out"},0.36);
-tl.fromTo("#s1-t4",{opacity:0,x:-40,y:0,scale:.96,filter:"blur(10px)"},{opacity:1,x:0,y:0,scale:1,filter:"blur(0px)",duration:.7,ease:"expo.out"},0.43);
-tl.fromTo("#s1-t5",{opacity:0,x:40,y:0,scale:.96,filter:"blur(10px)"},{opacity:1,x:0,y:0,scale:1,filter:"blur(0px)",duration:.7,ease:"expo.out"},0.50);
-tl.fromTo("#s1-pills",{opacity:0,y:-14},{opacity:1,y:0,duration:.5,ease:"power3.out"},0);
-tl.to("#s1-stage",{opacity:0,filter:"blur(8px)",duration:.26,ease:"power3.in"},3.32);
+tl.fromTo("#s1-pills",{opacity:0,y:-14},{opacity:1,y:0,duration:.35,ease:"power3.out"},0);
+tl.fromTo("#s1-Li0",{scale:1.25},{scale:1,duration:0.76,ease:"power3.out"},0);
+tl.fromTo("#s1-L1",{clipPath:"inset(0 0 0 100%)"},{clipPath:"inset(0 0 0 0)",duration:.2,ease:"expo.out"},0.46);
+tl.fromTo("#s1-Li1",{scale:1.3},{scale:1,duration:.7,ease:"power3.out"},0.46);
+tl.fromTo("#s1-L2",{clipPath:"inset(100% 0 0 0)"},{clipPath:"inset(0 0 0 0)",duration:.2,ease:"expo.out"},0.92);
+tl.fromTo("#s1-Li2",{scale:1.3},{scale:1,duration:.7,ease:"power3.out"},0.92);
+tl.fromTo("#s1-L3",{clipPath:"inset(0 0 100% 0)"},{clipPath:"inset(0 0 0 0)",duration:.2,ease:"expo.out"},1.3800000000000001);
+tl.fromTo("#s1-Li3",{scale:1.3},{scale:1,duration:.7,ease:"power3.out"},1.3800000000000001);
+tl.fromTo("#s1-L4",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0 0 0)",duration:.2,ease:"expo.out"},1.84);
+tl.fromTo("#s1-Li4",{scale:1.3},{scale:1,duration:.7,ease:"power3.out"},1.84);
+tl.fromTo("#s1-L5",{clipPath:"inset(0 0 0 100%)"},{clipPath:"inset(0 0 0 0)",duration:.2,ease:"expo.out"},2.3000000000000003);
+tl.fromTo("#s1-Li5",{scale:1.3},{scale:1,duration:.7,ease:"power3.out"},2.3000000000000003);
+tl.fromTo("#s1-L6",{clipPath:"inset(100% 0 0 0)"},{clipPath:"inset(0 0 0 0)",duration:.2,ease:"expo.out"},2.7600000000000002);
+tl.fromTo("#s1-Li6",{scale:1.3},{scale:1,duration:.7,ease:"power3.out"},2.7600000000000002);
+tl.fromTo("#s1-g0",{opacity:0,scale:.7,y:-40},{opacity:1,scale:1,y:0,duration:.45,ease:"back.out(1.3)"},3.27);
+tl.fromTo("#s1-g1",{opacity:0,scale:.7,y:40},{opacity:1,scale:1,y:0,duration:.45,ease:"back.out(1.3)"},3.35);
+tl.fromTo("#s1-g2",{opacity:0,scale:.7,y:-40},{opacity:1,scale:1,y:0,duration:.45,ease:"back.out(1.3)"},3.43);
+tl.fromTo("#s1-g3",{opacity:0,scale:.7,y:40},{opacity:1,scale:1,y:0,duration:.45,ease:"back.out(1.3)"},3.51);
+tl.fromTo("#s1-g4",{opacity:0,scale:.7,y:-40},{opacity:1,scale:1,y:0,duration:.45,ease:"back.out(1.3)"},3.59);
+tl.fromTo("#s1-g5",{opacity:0,scale:.7,y:40},{opacity:1,scale:1,y:0,duration:.45,ease:"back.out(1.3)"},3.67);
+tl.fromTo("#s1-g6",{opacity:0,scale:.7,y:-40},{opacity:1,scale:1,y:0,duration:.45,ease:"back.out(1.3)"},3.75);
+tl.fromTo("#s1-g7",{opacity:0,scale:.7,y:40},{opacity:1,scale:1,y:0,duration:.45,ease:"back.out(1.3)"},3.83);
+tl.fromTo("#s1-g8",{opacity:0,scale:.7,y:-40},{opacity:1,scale:1,y:0,duration:.45,ease:"back.out(1.3)"},3.91);
+tl.fromTo("#s1-g9",{opacity:0,scale:.7,y:40},{opacity:1,scale:1,y:0,duration:.45,ease:"back.out(1.3)"},3.99);
+tl.fromTo("#s1-g10",{opacity:0,scale:.7,y:-40},{opacity:1,scale:1,y:0,duration:.45,ease:"back.out(1.3)"},4.07);
+tl.to("#s1-grid",{opacity:1,duration:.25},3.17);
+tl.fromTo("#s1-gridwrap",{scale:1},{scale:1.05,duration:2.4,ease:"none"},3.22);
+tl.to("#s1-gridwrap",{opacity:0,duration:.2,ease:"power3.in"},5.40);
 window.__timelines["s1"] = tl;
 </script>
 </template>
