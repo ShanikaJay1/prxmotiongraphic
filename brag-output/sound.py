@@ -1,5 +1,5 @@
 import numpy as np, wave, sys
-SR=44100; L=1.6; N=8; TE=12.8; TOTAL=15.4
+SR=44100; L=1.7; N=8; TE=13.6; TOTAL=16.2
 y=np.zeros(int(TOTAL*SR)+SR); rng=np.random.default_rng(3)
 def add(t,x):
     t=max(0,t); i=int(t*SR); y[i:i+len(x)]+=x[:len(y)-i]
@@ -18,8 +18,8 @@ for k in range(N):
     s=k*L
     if k>0: add(s-.16,whoosh(.4,.3))
     add(s+.02,thump(.8 if k else .7)); add(s+.02,tone(scale[k]/2,.4,.18,6))
-    for j in range(4): add(s+.05+.3+j*.07+.22,tick(.22,1400+j*160+k*40))
-    add(s+.95,tick(.12,2600))
+    for j in range(6): add(s+.14+j*.09+.1,tick(.22,1300+j*140+k*40))
+    add(s+.95,tick(.14,2600)); add(s+1.05,tick(.14,3000))
 add(TE-.16,whoosh(.45,.35)); add(TE,thump(.8))
 for i in range(8): add(TE+.05+i*.045+.15,tick(.18,1000+i*160))
 add(TE+.7,thump(.6)); add(TE+.7,tone(1046,.9,.2,3))

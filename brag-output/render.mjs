@@ -10,7 +10,7 @@ const args = process.argv.slice(2);
 const si = args.indexOf('--stills');
 const stills = si >= 0 ? args[si+1].split(',').map(Number) : null;
 const out = (si === 0 ? null : args[0]) || join(ROOT,'brag-silent.mp4');
-const TYPES={'.html':'text/html','.jpg':'image/jpeg','.png':'image/png','.woff2':'font/woff2'};
+const TYPES={'.html':'text/html','.css':'text/css','.jpg':'image/jpeg','.png':'image/png','.woff2':'font/woff2'};
 const server=createServer(async(req,res)=>{try{const p=join(ROOT,decodeURIComponent(new URL(req.url,'http://x').pathname));const b=await readFile(p.endsWith('/')?join(p,'index.html'):p);res.writeHead(200,{'content-type':TYPES[extname(p)]||'application/octet-stream'}).end(b)}catch{res.writeHead(404).end()}}).listen(0);
 const browser=await chromium.launch();
 const page=await browser.newPage({viewport:{width:1080,height:1080},deviceScaleFactor:1});
