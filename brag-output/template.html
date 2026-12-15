@@ -59,7 +59,7 @@ html,body{background:#000}
 #osub{position:absolute;left:0;right:0;top:850px;text-align:center;font-size:26px;color:#8d8d8d}
 </style></head><body>
 <div id="stage">
- <div id="s0" class="sc"><div id="wallWrap"><div id="wall"></div></div><div id="vig"></div>
+ <div id="s0" class="sc" style="display:none!important"><div id="wallWrap"><div id="wall"></div></div><div id="vig"></div>
   <div id="htxt"><div id="kick">Shan Jay · Designer · Sydney</div><div id="h1">Design that <span class="chip" id="ships">ships.</span></div><div id="lead">Product, brand and web,<br>from first idea to launch.</div>
   <div id="cta"><span class="pl">I'm hiring a product designer</span><span class="pl">I need some design work done</span></div></div></div>
  <div id="s1" class="sc"></div><div id="s2" class="sc"></div><div id="s3" class="sc"></div><div id="s4" class="sc"></div><div id="s5" class="sc"></div>
@@ -72,7 +72,7 @@ html,body{background:#000}
 const CFG=/*CFG*/;
 const FPS=30;
 // [start,end] of each scene
-const S=[[0,2.2],[2.2,4.9],[4.9,7.9],[7.9,10.5],[10.5,13.1],[13.1,15.7]], TO=15.7, TOTAL=18.9, TR=.45;
+const S=[[0,2.7],[2.7,5.7],[5.7,8.3],[8.3,10.9],[10.9,13.5]], TO=13.5, TOTAL=16.5, TR=.45;
 window.BRAG={FPS,TOTAL,S,TO};
 const $=id=>document.getElementById(id);
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
@@ -108,7 +108,7 @@ function inner(i,tl,t){
   const cp=eo((tl-1.15)/.4);$('cta').style.opacity=cp;$('cta').style.transform=`translateY(${(1-cp)*24}px)`;
  }
  if(i===1){[...$('s1').children].forEach((c,k)=>{
-   const p=eb((tl-.1-k*.1)/.45),o=clamp((tl-.1-k*.1)/.2);const dir=k%2?1:-1;
+   const p=eb((tl-.02-k*.1)/.45),o=clamp((tl-.02-k*.1)/.2);const dir=k%2?1:-1;
    c.style.opacity=o;c.style.transform=`translateX(${(1-p)*dir*120}px) scale(${.9+.1*p})`;
    const im=c.querySelector('img');im.style.transform=`scale(${1.12-.12*eo(tl/2.4)})`;
  })}
@@ -142,7 +142,7 @@ function inner(i,tl,t){
 function seek(t){
  let act=0;
  S.forEach((s,i)=>{
-  const el=$('s'+i);
+  const el=$('s'+(i+1));
   const vis=t>=s[0]&&t<s[1]+TR;
   el.style.display=vis?'block':'none';
   if(!vis)return;
@@ -150,13 +150,13 @@ function seek(t){
   if(i>0&&t<s[0]+TR){x=(1-eo((t-s[0])/TR))*1080}
   if(t>=s[1]){const q=eo((t-s[1])/TR);x=-q*360;op=1-q}
   el.style.transform=`translateX(${x}px)`;el.style.opacity=op;el.style.zIndex=i;
-  inner(i,t-s[0],t);
+  inner(i+1,t-s[0],t);
   if(t>=s[0]+TR*.5&&t<s[1]+TR*.5)act=i;
  });
  // header state
- const inHook=t<S[1][0]+TR*.5;
+ const inHook=false;
  $('nav').style.opacity=inHook?1:0;$('pills').style.opacity=inHook?0:1;
- PN.forEach((p,i)=>p.classList.toggle('on',i===act-1));
+ PN.forEach((p,i)=>p.classList.toggle('on',i===act));
  $('hdr').style.opacity=t>=TO+TR*.3?clamp(1-(t-TO-TR*.3)/.25):1;
  // outro
  const o=t-TO,out=$('out');out.style.display=t>=TO?'block':'none';

@@ -1,5 +1,5 @@
 import numpy as np, wave, sys
-SR=44100; TS=dict(A=2.2,B=4.9,C=7.9,D=10.5,E=13.1,O=15.7); TOTAL=18.9
+SR=44100; TS=dict(A=0.0,B=2.7,C=5.7,D=8.3,E=10.9,O=13.5); TOTAL=16.5
 y=np.zeros(int(TOTAL*SR)+SR); rng=np.random.default_rng(3)
 def add(t,x):
     i=int(t*SR); y[i:i+len(x)]+=x[:len(y)-i]
@@ -14,16 +14,15 @@ def thump(a=.9):
     return a*np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*9)
 def tick(a=.3,f=1800):
     return tone(f,.06,a,60,(1,.5))
-# hook
-add(.05,whoosh(.5,.25)); add(.75,thump(.8)); add(.75,tone(880,.3,.2,10))
+add(0.0,thump(.7))
 # bed pulse: 0.4s grid from 1.2s to end of E
-t=1.2
+t=0.4
 while t<TS['O']: add(t,tone(70,.2,.16,14,(1,.3))); t+=0.4
 # wipes + hits at each scene boundary
-for k in 'ABCDEO':
+for k in 'BCDEO':
     b=TS[k]; add(b-.05,whoosh(.45,.3)); add(b+.2,thump(.5))
 # scene details
-for i in range(6): add(TS['A']+.1+i*.1+.2,tick(.25,1300+i*110))
+for i in range(6): add(TS['A']+.02+i*.1+.2,tick(.25,1300+i*110))
 for i in range(12): add(TS['B']+.08+((i%3)+i//3)*.09+.2,tick(.22,1500+i*70))
 for i in range(12): add(TS['B']+1.55+((i%3)+i//3)*.09+.15,tick(.15,2400))
 for i,f in enumerate([523,659,784]): add(TS['C']+.1+i*.15,tone(f,.4,.14,7))
