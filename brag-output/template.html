@@ -1,0 +1,154 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Shan Jay Design brag</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#000}
+#stage{position:relative;width:1080px;height:1080px;overflow:hidden;background:#000;font-family:Inter,"Inter Display",sans-serif;color:#fff}
+.abs{position:absolute}
+.sc{position:absolute;inset:0;display:none;overflow:hidden}
+.chip{display:inline-block;background:#0099FF;color:#fff;border-radius:22px;padding:6px 34px 18px;line-height:1}
+.h{font-weight:600;letter-spacing:-.045em;line-height:1.02;text-align:center}
+#kick{left:0;right:0;top:370px;text-align:center;font-size:30px;color:#9a9a9a;letter-spacing:-.01em}
+#hero{left:0;right:0;top:460px}
+#hero .h{font-size:150px}
+#hdr{left:0;right:0;top:0;height:112px;display:none}
+#lab{position:absolute;left:44px;top:30px;font-size:38px;font-weight:600;letter-spacing:-.04em}
+#lab .chip{border-radius:14px;padding:4px 22px 12px}
+#cn{position:absolute;right:48px;top:44px;font-size:28px;color:#8d8d8d;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.cell{position:absolute;border-radius:16px;overflow:hidden;background:#111}
+.cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.clip{position:absolute;overflow:hidden}
+.col img{display:block;width:336px;margin-bottom:16px;border-radius:16px}
+.row{position:absolute;left:0;display:flex;gap:16px}
+.row .b{flex:none;border-radius:16px;overflow:hidden;background:#111}
+.row .b img{width:100%;height:100%;object-fit:cover;object-position:top}
+.win{position:absolute;border-radius:16px;overflow:hidden;background:#fff;top:128px}
+.win .bar{height:30px;background:#1b1b1b;display:flex;gap:7px;align-items:center;padding-left:14px}
+.win .bar i{width:10px;height:10px;border-radius:50%;background:#444;display:block}
+.win .vp{position:absolute;left:0;right:0;top:30px;bottom:0;overflow:hidden}
+.win .vp img{display:block;width:100%}
+#wipe{position:absolute;inset:0;background:#0099FF;transform:translateX(-101%);z-index:50}
+#out1{left:0;right:0;top:440px}
+#out1 .h{font-size:92px}
+#mark{left:50%;top:350px;width:120px;height:120px;margin-left:-60px;border-radius:28px}
+#url{position:absolute;left:0;right:0;top:550px;text-align:center}
+#url .chip{font-size:64px;font-weight:600;letter-spacing:-.04em;padding:6px 34px 16px;border-radius:20px}
+#sub{left:0;right:0;top:720px;text-align:center;font-size:30px;color:#9a9a9a}
+</style></head><body>
+<div id="stage">
+ <div id="kick" class="abs">Shan Jay · Designer · Sydney</div>
+ <div id="hero" class="abs"><div class="h">Design that<br><span class="chip" id="ships">ships.</span></div></div>
+ <div id="hdr" class="abs"><div id="lab"><span class="chip" id="labt"></span></div><div id="cn"></div></div>
+ <div id="sA" class="sc"></div><div id="sB" class="sc"></div><div id="sC" class="sc"></div><div id="sD" class="sc"></div><div id="sE" class="sc"></div>
+ <img id="mark" class="abs" src="FAV">
+ <div id="out1" class="abs"><div class="h">Product, brand and web,<br>from first idea to launch.</div></div>
+ <div id="url"><span class="chip">shanjaydesign.com</span></div>
+ <div id="sub" class="abs">Shan Jay Design · Sydney</div>
+ <div id="wipe"></div>
+</div>
+<script>
+const CFG=/*CFG*/;
+const FPS=30;
+// scene start times (seconds)
+const TS={hook:0,A:2.0,B:5.2,C:8.0,D:10.8,E:13.4,O:15.8}, TOTAL=19.4;
+const LAB={A:'Brand identity',B:'Campaigns',C:'Product UI',D:'Websites',E:'3D & motion'};
+window.BRAG={FPS,TOTAL,TS};
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-clamp(x),4);
+const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const eb=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const img=n=>`<img src="img/${n}.jpg">`;
+const mk=(id,html)=>{$(id).innerHTML=html};
+// ---- Scene A: brand grid 3x3 (cells 310, gap 14)
+const CW=336,CH=228,GP=12,GX=20,GY=112;
+mk('sA',CFG.G1.map((n,i)=>{const x=GX+(i%3)*(CW+GP),y=GY+Math.floor(i/3)*(CH+GP);return `<div class="cell" style="left:${x}px;top:${y}px;width:${CW}px;height:${CH}px">${img(n)}<img src="img/${CFG.G2[i]}.jpg" style="display:none"></div>`}).join(''));
+// ---- Scene B: poster columns
+const CX=[20,368,716];
+mk('sB',`<div class="clip" style="left:0;top:112px;width:1080px;height:968px">`+CFG.C.map((c,i)=>`<div class="col abs" style="left:${CX[i]}px;top:0">${c.concat(c).map(img).join('')}</div>`).join('')+`</div>`);
+// ---- Scene C: UI rows
+mk('sC',`<div class="row" id="r1" style="top:112px">${CFG.R1.map(n=>`<div class="b" style="width:540px;height:340px">${img(n)}</div>`).join('')}</div><div class="row" id="r2" style="top:468px">${CFG.R2.map(n=>`<div class="b" style="width:260px;height:600px">${img(n)}</div>`).join('')}</div>`);
+// ---- Scene D: browser windows
+mk('sD',CFG.W.map((n,i)=>`<div class="win" style="left:${40+i*510}px;width:490px;height:920px"><div class="bar"><i></i><i></i><i></i></div><div class="vp">${img(n)}</div></div>`).join(''));
+// ---- Scene E: 3D bento
+const BX=[[44,112,470,924],[534,112,502,450],[534,586,502,450]];
+mk('sE',BX.map((b,i)=>`<div class="cell" style="left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[3]}px">${img(CFG.B[i==0?0:i==1?1:2])}<img src="img/${CFG.B[i==0?0:i==1?4:5]}.jpg" style="display:none"></div>`).join(''));
+
+const SCN=['A','B','C','D','E'];
+function pop(el,p){el.style.opacity=p>0?1:0;el.style.transform=`scale(${.55+.45*eb(p)})`}
+function flip(cell,p){ // p 0..1 : squash to 0 at .5 then swap
+  const imgs=cell.querySelectorAll('img');const s=Math.abs(p*2-1);
+  imgs[0].style.display=p<.5?'block':'none';imgs[1].style.display=p<.5?'none':'block';
+  cell.style.transform=p>0&&p<1?`scaleY(${Math.max(.02,s)})`:'';
+}
+function seek(t){
+ const st=document.getElementById('stage');
+ // ---- hook
+ $('kick').style.opacity=clamp((t-.1)/.3)*(t<TS.A-.1?1:0);
+ const h=$('hero');h.style.opacity=t<TS.A-.05?1:0;
+ h.style.transform=`translateY(${(1-eo((t-.1)/.5))*40}px)`;h.firstChild.style.opacity=clamp((t-.1)/.25);
+ const sp=clamp((t-.75)/.45);const s=$('ships');s.style.transform=`scale(${.4+.6*eb(sp)})`;s.style.opacity=sp>0?1:0;
+ // ---- which scene
+ let cur=null;
+ for(const k of SCN){ if(t>=TS[k]&&t<TS[{A:'B',B:'C',C:'D',D:'E',E:'O'}[k]]) cur=k }
+ SCN.forEach(k=>$('s'+k).style.display=(k===cur)?'block':'none');
+ $('hdr').style.display=cur?'block':'none';
+ if(cur){
+  const idx=SCN.indexOf(cur), tl=t-TS[cur];
+  $('labt').textContent=LAB[cur];$('cn').textContent='0'+(idx+1)+' / 05';
+  $('lab').style.opacity=clamp((tl-.1)/.2);$('lab').style.transform=`translateX(${(1-eo((tl-.1)/.35))*-40}px)`;
+  $('cn').style.opacity=clamp((tl-.15)/.2);
+  if(cur==='A'){
+   [...$('sA').children].forEach((c,i)=>{
+     const p=clamp((tl-.12-i*.05)/.32);c.style.opacity=p>0?1:0;
+     const fp=CFG.G1[i]===CFG.G2[i]?0:clamp((tl-1.5-i*.07)/.28);
+     c.style.transform=`scale(${.55+.45*eb(p)})`;
+     if(p>=1||true){ const imgs=c.querySelectorAll('img');imgs[0].style.display=fp<.5?'block':'none';imgs[1].style.display=fp<.5?'none':'block';
+       if(fp>0&&fp<1)c.style.transform=`scaleY(${Math.max(.03,Math.abs(fp*2-1))})`;}
+   });
+  }
+  if(cur==='B'){
+   const cols=$('sB').querySelectorAll('.col'),ent=eo((tl-.1)/.5);
+   cols[0].style.transform=`translateY(${-300*tl+(1-ent)*320}px)`;
+   cols[1].style.transform=`translateY(${-1500+300*tl-(1-ent)*320}px)`;
+   cols[2].style.transform=`translateY(${-120-270*tl+(1-ent)*320}px)`;
+   $('sB').firstChild.style.opacity=clamp((tl-.05)/.2);
+  }
+  if(cur==='C'){
+   const e=eo((tl-.1)/.5);
+   $('r1').style.transform=`translateX(${-60-190*tl}px) translateY(${(1-e)*-60}px)`;
+   $('r2').style.transform=`translateX(${-900+210*tl}px) translateY(${(1-e)*80}px)`;
+   $('r1').style.opacity=$('r2').style.opacity=clamp((tl-.08)/.25);
+  }
+  if(cur==='D'){
+   [...$('sD').children].forEach((w,i)=>{
+     const p=eo((tl-.1-i*.15)/.5);w.style.opacity=clamp((tl-.1-i*.15)/.2);
+     w.style.transform=`translateY(${(1-p)*140}px)`;
+     const im=w.querySelector('.vp img'),max=Math.max(0,im.clientHeight-(w.clientHeight-30));
+     im.style.transform=`translateY(${-Math.min(max,eio((tl-.4)/2.2)*max*1)}px)`;
+   });
+  }
+  if(cur==='E'){
+   [...$('sE').children].forEach((c,i)=>{
+     const p=clamp((tl-.1-i*.12)/.4);c.style.opacity=p>0?1:0;c.style.transform=`scale(${.6+.4*eb(p)})`;
+     if(i>0){const fp=clamp((tl-1.35-(i-1)*.12)/.28);const im=c.querySelectorAll('img');
+       im[0].style.display=fp<.5?'block':'none';im[1].style.display=fp<.5?'none':'block';
+       if(fp>0&&fp<1)c.style.transform=`scaleY(${Math.max(.03,Math.abs(fp*2-1))})`;}
+   });
+  }
+ }
+ // ---- wipe between scenes
+ const bounds=[TS.A,TS.B,TS.C,TS.D,TS.E,TS.O];let wx=-101;
+ for(const b of bounds){const d=t-b;
+   if(d>-.2&&d<=0)wx=-100+100*eo((d+.2)/.2);
+   else if(d>0&&d<.2)wx=100*eio(d/.2);}
+ $('wipe').style.transform=`translateX(${wx}%)`;
+ // ---- outro
+ const o=t-TS.O;
+ const o1=$('out1');o1.style.opacity=o<.1?0:(1-clamp((o-1.55)/.25))*clamp((o-.1)/.25);
+ o1.style.transform=`translateY(${(1-eo((o-.1)/.5))*40}px)`;
+ const m=$('mark');const mp=clamp((o-1.75)/.4);m.style.opacity=mp>0?1:0;m.style.transform=`scale(${.5+.5*eb(mp)})`;
+ const u=$('url');const up=clamp((o-2.05)/.4);u.style.opacity=up>0?1:0;u.style.transform=`scale(${.6+.4*eb(up)})`;
+ $('sub').style.opacity=clamp((o-2.45)/.3);
+}
+window.seek=seek;seek(0);
+</script></body></html>
