@@ -1,8 +1,8 @@
 import numpy as np, wave, sys
-SR=44100; TS=dict(A=0.0,B=2.7,C=5.7,D=8.3,E=10.9,O=13.5); TOTAL=16.5
+SR=44100; L=1.6; N=8; TE=12.8; TOTAL=15.4
 y=np.zeros(int(TOTAL*SR)+SR); rng=np.random.default_rng(3)
 def add(t,x):
-    i=int(t*SR); y[i:i+len(x)]+=x[:len(y)-i]
+    t=max(0,t); i=int(t*SR); y[i:i+len(x)]+=x[:len(y)-i]
 def tone(f,d,a=1,dec=8,harm=(1,.4,.2)):
     t=np.arange(int(d*SR))/SR
     return a*sum(h*np.sin(2*np.pi*f*(k+1)*t) for k,h in enumerate(harm))*np.exp(-dec*t)
@@ -12,25 +12,17 @@ def whoosh(d,a=.3):
 def thump(a=.9):
     t=np.arange(int(.35*SR))/SR; f=110*np.exp(-t*14)+45
     return a*np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*9)
-def tick(a=.3,f=1800):
-    return tone(f,.06,a,60,(1,.5))
-add(0.0,thump(.7))
-# bed pulse: 0.4s grid from 1.2s to end of E
-t=0.4
-while t<TS['O']: add(t,tone(70,.2,.16,14,(1,.3))); t+=0.4
-# wipes + hits at each scene boundary
-for k in 'BCDEO':
-    b=TS[k]; add(b-.05,whoosh(.45,.3)); add(b+.2,thump(.5))
-# scene details
-for i in range(6): add(TS['A']+.02+i*.1+.2,tick(.25,1300+i*110))
-for i in range(12): add(TS['B']+.08+((i%3)+i//3)*.09+.2,tick(.22,1500+i*70))
-for i in range(12): add(TS['B']+1.55+((i%3)+i//3)*.09+.15,tick(.15,2400))
-for i,f in enumerate([523,659,784]): add(TS['C']+.1+i*.15,tone(f,.4,.14,7))
-for i in range(5): add(TS['D']+.2+i*.45,tick(.15,1200))
-for i,f in enumerate([587,740]): add(TS['E']+.1+i*.14,tone(f,.5,.15,6))
-O=TS['O']
-add(O+.1,tone(523,.8,.18,3))
-add(O+1.75,thump(.7)); add(O+1.75,tone(1046,.9,.2,3)); add(O+2.05,tone(1568,1.2,.22,2.5)); add(O+2.05,thump(.7))
-fade=np.minimum(1,(TOTAL-np.arange(len(y))/SR)/.5).clip(0,1); y*=fade
-y=y[:int(TOTAL*SR)]; y/=np.abs(y).max()*1.15
+def tick(a=.3,f=1800): return tone(f,.07,a,50,(1,.5))
+scale=[392,440,523,587,659,784,880,1046]
+for k in range(N):
+    s=k*L
+    if k>0: add(s-.16,whoosh(.4,.3))
+    add(s+.02,thump(.8 if k else .7)); add(s+.02,tone(scale[k]/2,.4,.18,6))
+    for j in range(4): add(s+.05+.3+j*.07+.22,tick(.22,1400+j*160+k*40))
+    add(s+.95,tick(.12,2600))
+add(TE-.16,whoosh(.45,.35)); add(TE,thump(.8))
+for i in range(8): add(TE+.05+i*.045+.15,tick(.18,1000+i*160))
+add(TE+.7,thump(.6)); add(TE+.7,tone(1046,.9,.2,3))
+add(TE+1.0,tone(1568,1.2,.22,2.5)); add(TE+1.0,thump(.6))
+y=y[:int(TOTAL*SR)]; y*=np.minimum(1,(TOTAL-np.arange(len(y))/SR)/.5).clip(0,1); y/=np.abs(y).max()*1.15
 w=wave.open(sys.argv[1],'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((y*32767).astype(np.int16).tobytes()); w.close()
