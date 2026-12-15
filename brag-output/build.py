@@ -6,6 +6,6 @@ r1=['g-ui-02','g-ui-01','g-ui-03','g-ui-25','g-ui-02','g-ui-01']
 r2=['g-ui-09','g-ui-12','g-ui-18','g-ui-20','g-ui-15','g-ui-05','g-ui-16','g-ui-19']
 cfg=dict(G1=[f'g-br-{n:02d}' for n in G1],G2=[f'g-br-{n:02d}' for n in G2],
  C=[[f'g-so-{n:02d}' for n in c] for c in (c1,c2,c3)],R1=r1,R2=r2,
- W=['g-web-01-full','g-web-03-full'],B=['g-3d-07','g-3d-08','g-3d-10','g-3d-05','g-3d-11','g-3d-03'])
+ W=['g-web-01-full','g-web-03-full'])
 html=open('template.html').read().replace('/*CFG*/',json.dumps(cfg)).replace('FAV',fav)
 open('index.html','w').write(html)

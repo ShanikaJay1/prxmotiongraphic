@@ -1,5 +1,5 @@
 import numpy as np, wave, sys
-SR=44100; TS=dict(A=2.0,B=5.2,C=8.0,D=10.8,E=13.4,O=15.8); TOTAL=19.4
+SR=44100; TS=dict(A=2.2,B=4.9,C=7.9,D=10.5,E=13.1,O=15.7); TOTAL=18.9
 y=np.zeros(int(TOTAL*SR)+SR); rng=np.random.default_rng(3)
 def add(t,x):
     i=int(t*SR); y[i:i+len(x)]+=x[:len(y)-i]
@@ -21,15 +21,14 @@ t=1.2
 while t<TS['O']: add(t,tone(70,.2,.16,14,(1,.3))); t+=0.4
 # wipes + hits at each scene boundary
 for k in 'ABCDEO':
-    b=TS[k]; add(b-.2,whoosh(.4,.3)); add(b,thump(.6))
+    b=TS[k]; add(b-.05,whoosh(.45,.3)); add(b+.2,thump(.5))
 # scene details
-for i in range(12): add(TS['A']+.12+i*.05+.12,tick(.25,1500+i*90))
-for i in range(9): add(TS['A']+1.5+i*.07+.14,tick(.2,2400))
-for i,f in enumerate([523,659,784]): add(TS['B']+.15+i*.18,tone(f,.4,.14,7))
-for i in range(5): add(TS['C']+.2+i*.45,tick(.15,1200))
-for i,f in enumerate([587,740]): add(TS['D']+.2+i*.15,tone(f,.5,.15,6))
-for i in range(3): add(TS['E']+.1+i*.12+.2,tick(.25,1000+i*300))
-for i in range(2): add(TS['E']+1.35+i*.12+.14,tick(.2,2200))
+for i in range(6): add(TS['A']+.1+i*.1+.2,tick(.25,1300+i*110))
+for i in range(12): add(TS['B']+.08+((i%3)+i//3)*.09+.2,tick(.22,1500+i*70))
+for i in range(12): add(TS['B']+1.55+((i%3)+i//3)*.09+.15,tick(.15,2400))
+for i,f in enumerate([523,659,784]): add(TS['C']+.1+i*.15,tone(f,.4,.14,7))
+for i in range(5): add(TS['D']+.2+i*.45,tick(.15,1200))
+for i,f in enumerate([587,740]): add(TS['E']+.1+i*.14,tone(f,.5,.15,6))
 O=TS['O']
 add(O+.1,tone(523,.8,.18,3))
 add(O+1.75,thump(.7)); add(O+1.75,tone(1046,.9,.2,3)); add(O+2.05,tone(1568,1.2,.22,2.5)); add(O+2.05,thump(.7))
