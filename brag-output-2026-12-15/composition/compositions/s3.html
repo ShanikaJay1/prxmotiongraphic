@@ -1,0 +1,30 @@
+<template>
+<style>
+#root{position:absolute;inset:0;background:#000;overflow:hidden;font-family:Inter,sans-serif}
+#root .bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 38%,#0099FF2e 0%,#0000 70%),radial-gradient(ellipse 60% 45% at 85% 100%,#0099FF1f 0%,#0000 70%),#050505}
+#root .pills{position:absolute;left:40px;top:34px;display:flex;gap:10px}
+#root .pill{font-weight:600;font-size:28px;letter-spacing:-.01em;color:#8a8a8a;border:1px solid #2a2a2a;border-radius:999px;padding:9px 24px;background:#0d0d0d}
+#root .pill.on{background:#0099FF;border-color:#0099FF;color:#fff}
+#root .tile{position:absolute;border-radius:14px;overflow:hidden;border:1px solid #1f1f1f;background:#0b0b0b}
+#root .tile img,#root .tile video{position:absolute;inset:0;width:100%;height:100%;display:block}
+</style>
+<div id="root" data-composition-id="s3" data-width="1080" data-height="1080">
+<div class="bg"></div>
+<div id="s3-stage" style="position:absolute;inset:0">
+<div id="s3-pills" class="pills"><span class="pill">Branding</span><span class="pill on">Website</span><span class="pill">Product</span><span class="pill">Motion</span></div>
+<div id="s3-t0" class="tile" style="left:74.6px;top:124.0px;width:459.4px;height:344.6px"><img src="assets/img/g-web-05.webp" alt=""></div><div id="s3-t1" class="tile" style="left:546.0px;top:124.0px;width:459.4px;height:344.6px"><img src="assets/img/g-web-04.webp" alt=""></div><div id="s3-t2" class="tile" style="left:74.6px;top:480.6px;width:426.5px;height:270.1px"><img src="assets/img/el-web-hero.jpg" alt=""></div><div id="s3-t3" class="tile" style="left:513.1px;top:480.6px;width:492.3px;height:270.1px"><img src="assets/img/clc-hero.jpg" alt=""></div><div id="s3-t4" class="tile" style="left:74.6px;top:762.7px;width:446.1px;height:279.0px"><img src="assets/img/prx2-hero.jpg" alt=""></div><div id="s3-t5" class="tile" style="left:532.7px;top:762.7px;width:472.7px;height:279.0px"><img src="assets/img/psx-hero.jpg" alt=""></div>
+</div>
+</div>
+<script>
+const tl = gsap.timeline({paused:true});
+tl.fromTo("#s3-t0",{opacity:0,x:-40,y:0,scale:.96,filter:"blur(10px)"},{opacity:1,x:0,y:0,scale:1,filter:"blur(0px)",duration:.7,ease:"expo.out"},0.15);
+tl.fromTo("#s3-t1",{opacity:0,x:40,y:0,scale:.96,filter:"blur(10px)"},{opacity:1,x:0,y:0,scale:1,filter:"blur(0px)",duration:.7,ease:"expo.out"},0.22);
+tl.fromTo("#s3-t2",{opacity:0,x:0,y:40,scale:.96,filter:"blur(10px)"},{opacity:1,x:0,y:0,scale:1,filter:"blur(0px)",duration:.7,ease:"expo.out"},0.29);
+tl.fromTo("#s3-t3",{opacity:0,x:0,y:-40,scale:.96,filter:"blur(10px)"},{opacity:1,x:0,y:0,scale:1,filter:"blur(0px)",duration:.7,ease:"expo.out"},0.36);
+tl.fromTo("#s3-t4",{opacity:0,x:-40,y:0,scale:.96,filter:"blur(10px)"},{opacity:1,x:0,y:0,scale:1,filter:"blur(0px)",duration:.7,ease:"expo.out"},0.43);
+tl.fromTo("#s3-t5",{opacity:0,x:40,y:0,scale:.96,filter:"blur(10px)"},{opacity:1,x:0,y:0,scale:1,filter:"blur(0px)",duration:.7,ease:"expo.out"},0.50);
+tl.fromTo("#s3-pills",{opacity:0,y:-14},{opacity:1,y:0,duration:.5,ease:"power3.out"},0);
+tl.to("#s3-stage",{opacity:0,filter:"blur(8px)",duration:.26,ease:"power3.in"},3.12);
+window.__timelines["s3"] = tl;
+</script>
+</template>

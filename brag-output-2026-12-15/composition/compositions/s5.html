@@ -1,0 +1,30 @@
+<template>
+<style>
+#root{position:absolute;inset:0;background:#000;overflow:hidden;font-family:Inter,sans-serif}
+#root .bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 38%,#8D06062e 0%,#0000 70%),radial-gradient(ellipse 60% 45% at 85% 100%,#8D06061f 0%,#0000 70%),#050505}
+#root .pills{position:absolute;left:40px;top:34px;display:flex;gap:10px}
+#root .pill{font-weight:600;font-size:28px;letter-spacing:-.01em;color:#8a8a8a;border:1px solid #2a2a2a;border-radius:999px;padding:9px 24px;background:#0d0d0d}
+#root .pill.on{background:#0099FF;border-color:#0099FF;color:#fff}
+#root .tile{position:absolute;border-radius:14px;overflow:hidden;border:1px solid #1f1f1f;background:#0b0b0b}
+#root .tile img,#root .tile video{position:absolute;inset:0;width:100%;height:100%;display:block}
+</style>
+<div id="root" data-composition-id="s5" data-width="1080" data-height="1080">
+<div class="bg"></div>
+<div id="s5-stage" style="position:absolute;inset:0">
+<div id="s5-pills" class="pills"><span class="pill">Branding</span><span class="pill">Website</span><span class="pill">Product</span><span class="pill on">Motion</span></div>
+<div id="s5-t0" class="tile" style="left:40.0px;top:222.8px;width:241.0px;height:428.4px"><video id="s5-t0-v" class="clip" data-start="0.00" data-duration="5.60" data-media-start="1.0" muted playsinline src="assets/vid/g-mo-02.mp4"></video></div><div id="s5-t1" class="tile" style="left:293.0px;top:222.8px;width:241.0px;height:428.4px"><video id="s5-t1-v" class="clip" data-start="0.07" data-duration="5.53" data-media-start="2.0" muted playsinline src="assets/vid/g-mo-05.mp4"></video></div><div id="s5-t2" class="tile" style="left:546.0px;top:222.8px;width:241.0px;height:428.4px"><video id="s5-t2-v" class="clip" data-start="0.14" data-duration="5.46" data-media-start="3.0" muted playsinline src="assets/vid/g-mo-09.mp4"></video></div><div id="s5-t3" class="tile" style="left:799.0px;top:222.8px;width:241.0px;height:428.4px"><video id="s5-t3-v" class="clip" data-start="0.21" data-duration="5.39" data-media-start="1.5" muted playsinline src="assets/vid/g-mo-11.mp4"></video></div><div id="s5-t4" class="tile" style="left:40.0px;top:663.3px;width:494.0px;height:277.9px"><video id="s5-t4-v" class="clip" data-start="0.28" data-duration="5.32" data-media-start="2.0" muted playsinline src="assets/vid/g-mo-14.mp4"></video></div><div id="s5-t5" class="tile" style="left:546.0px;top:663.3px;width:494.0px;height:277.9px"><video id="s5-t5-v" class="clip" data-start="0.35" data-duration="5.25" data-media-start="3.0" muted playsinline src="assets/vid/g-mo-13.mp4"></video></div>
+</div>
+</div>
+<script>
+const tl = gsap.timeline({paused:true});
+tl.fromTo("#s5-t0",{opacity:0,x:-40,y:0,scale:.96,filter:"blur(10px)"},{opacity:1,x:0,y:0,scale:1,filter:"blur(0px)",duration:.7,ease:"expo.out"},0.15);
+tl.fromTo("#s5-t1",{opacity:0,x:40,y:0,scale:.96,filter:"blur(10px)"},{opacity:1,x:0,y:0,scale:1,filter:"blur(0px)",duration:.7,ease:"expo.out"},0.22);
+tl.fromTo("#s5-t2",{opacity:0,x:0,y:40,scale:.96,filter:"blur(10px)"},{opacity:1,x:0,y:0,scale:1,filter:"blur(0px)",duration:.7,ease:"expo.out"},0.29);
+tl.fromTo("#s5-t3",{opacity:0,x:0,y:-40,scale:.96,filter:"blur(10px)"},{opacity:1,x:0,y:0,scale:1,filter:"blur(0px)",duration:.7,ease:"expo.out"},0.36);
+tl.fromTo("#s5-t4",{opacity:0,x:-40,y:0,scale:.96,filter:"blur(10px)"},{opacity:1,x:0,y:0,scale:1,filter:"blur(0px)",duration:.7,ease:"expo.out"},0.43);
+tl.fromTo("#s5-t5",{opacity:0,x:40,y:0,scale:.96,filter:"blur(10px)"},{opacity:1,x:0,y:0,scale:1,filter:"blur(0px)",duration:.7,ease:"expo.out"},0.50);
+tl.fromTo("#s5-pills",{opacity:0,y:-14},{opacity:1,y:0,duration:.5,ease:"power3.out"},0);
+tl.to("#s5-stage",{opacity:0,filter:"blur(8px)",duration:.26,ease:"power3.in"},5.32);
+window.__timelines["s5"] = tl;
+</script>
+</template>
