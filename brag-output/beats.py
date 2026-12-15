@@ -48,8 +48,21 @@ BEATS=[
   I(2,1,2,1,'ss-dash.jpg'),
   I(0,2,2,2,'ss-mobile.jpg','contain','auto',pad=0),I(2,2,2,1,'ss-logo-sky.jpg'),I(2,3,2,1,'sitesync-ch.jpg')]),
  dict(name='Ellë',bg='#0D0D0D',tiles=[
-  T(0,0,2,2,'LOVE\nTHE\nBALL','Bebas Neue',172,'#B4DA68','#0D0D0D','Type · Bebas Neue',weight=400,ls='0.005em',lh=.86),
+  T(0,0,2,2,'LOVE\nTHE\nBALL','Bebas Neue',160,'#B4DA68','#0D0D0D','Type · Bebas Neue',weight=400,ls='0.005em',lh=.86),
   I(2,0,2,1,'el-web-hero.jpg',alt='ell-hero.jpg'),
   S(2,1,2,1,['#0D0D0D','#2C3A17','#B4DA68','#DDE2D2'],'Colour','#fff',bg='#141414'),
   I(0,2,1,2,'ell-app-home.jpg',alt='ell-app-login.jpg'),I(1,2,1,2,'ell-app-events.jpg',alt='ell-app-menu.jpg'),I(2,2,1,2,'ell-app-report.jpg',alt='ell-app-select.jpg'),I(3,2,1,2,'ell-app-profile.jpg',alt='ell-app-sessions.jpg')]),
 ]
+
+META={
+ 'OKS':('#0e0d10','#23E484','#0b3a28','#23E484','Brand and betting platform'),
+ 'Drift':('#17070c','#F12852','#5a0f22','#F12852','Brand and packaging'),
+ 'Polarity':('#140a06','#F46D37','#5a2a12','#F46D37','Event identity'),
+ 'Roki':('#08090b','#C0151B','#3a0a0c','#E0262D','Founder · Creative lead'),
+ 'Clearline':('#070d11','#5AA8CD','#0a3556','#5AA8CD','Two brand systems and websites'),
+ 'PRX Vault':('#0a0813','#753FE4','#2a1466','#B089FF','Rebrand and product design'),
+ 'SiteSync':('#120c24','#4D79D1','#2b2160','#6C8BFF','Brand, UI kit and screens'),
+ 'Ellë':('#090b08','#B4DA68','#26360f','#B4DA68','Product and web design'),
+}
+for b_ in BEATS:
+    m=META[b_['name']];b_['base']=m[0];b_['g1']=m[1];b_['g2']=m[2];b_['acc']=m[3];b_['sub']=m[4]
