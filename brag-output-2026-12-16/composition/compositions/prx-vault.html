@@ -19,17 +19,13 @@
 const tl = gsap.timeline({paused:true});
 tl.set("#prx-vault-cam",{x:0.0,y:232.6,scale:0.8438,transformOrigin:"0 0"},0);
 tl.fromTo("#prx-vault-view",{opacity:0},{opacity:1,duration:.14,ease:"none"},0);
-tl.set("#prx-vault-cur",{x:421.9,y:572.0},0);
+tl.set("#prx-vault-cur",{x:540.0,y:582.1},0);
 tl.to("#prx-vault-cam",{x:0.0,y:32.0,scale:0.8438,duration:0.5,ease:"expo.out"},0.0);
 tl.to("#prx-vault-cur",{x:421.9,y:791.4,duration:0.62,ease:"power2.inOut"},0.0);
-tl.to("#prx-vault-cam",{x:0.0,y:-1031.1,scale:0.8438,duration:0.65,ease:"power3.inOut"},0.6);
-tl.to("#prx-vault-cur",{x:540.0,y:563.6,duration:0.77,ease:"power2.inOut"},0.6);
-tl.to("#prx-vault-cam",{x:-162.0,y:-2663.8,scale:1.0969,duration:0.7,ease:"power3.inOut"},1.35);
-tl.to("#prx-vault-cur",{x:298.7,y:517.2,duration:0.82,ease:"power2.inOut"},1.35);
-tl.to("#prx-vault-cam",{x:0.0,y:-2786.1,scale:0.8438,duration:0.65,ease:"power3.inOut"},2.15);
-tl.to("#prx-vault-cur",{x:590.6,y:504.5,duration:0.77,ease:"power2.inOut"},2.15);
-tl.to("#prx-vault-cam",{y:-3306.1,duration:.2,ease:"power3.in"},2.80);
-tl.to("#prx-vault-view",{opacity:0,duration:.1,ease:"none"},2.90);
+tl.to("#prx-vault-cam",{x:-162.0,y:-2663.8,scale:1.0969,duration:0.75,ease:"power3.inOut"},0.8);
+tl.to("#prx-vault-cur",{x:298.7,y:517.2,duration:0.87,ease:"power2.inOut"},0.8);
+tl.to("#prx-vault-cam",{y:-3183.8,duration:.2,ease:"power3.in"},2.00);
+tl.to("#prx-vault-view",{opacity:0,duration:.1,ease:"none"},2.10);
 window.__timelines["prx-vault"] = tl;
 </script>
 </template>

@@ -12,35 +12,21 @@ SC = [
     (0.15, 0.9, 640, 640, 1.0, "power2.out", (720, 600)),
     (0.95, 0.85, 640, 2040, 1.0, "power3.inOut", (1046, 1760)),
     (2.3, 0.45, 1046, 1750, 3.2, "power3.in", (1046, 1750))], click=2.12),
- dict(id="oks", url="shanjaydesign.com/#oks", dur=3.1, start=(640, 640, 1.25), intro="zoom", stops=[
+ dict(id="oks", url="shanjaydesign.com/#oks", dur=2.2, start=(640, 640, 1.25), intro="zoom", stops=[
     (0.0, 0.5, 640, 640, 1.0, "expo.out", (640, 700)),
-    (0.7, 0.7, 640, 1720, 1.0, "power3.inOut", (500, 1500)),
-    (1.5, 0.45, 430, 1560, 1.55, "power2.inOut", (400, 1450)),
-    (2.15, 0.7, 640, 2960, 1.0, "power3.inOut", (700, 3000))]),
- dict(id="roki-overtime", url="shanjaydesign.com/#roki-overtime", dur=3.3, start=(640, 900, 1.0), intro="whip", stops=[
+    (0.8, 0.75, 430, 1560, 1.55, "power3.inOut", (400, 1450))]),
+ dict(id="roki-overtime", url="shanjaydesign.com/#roki-overtime", dur=2.2, start=(640, 900, 1.0), intro="whip", stops=[
     (0.0, 0.5, 640, 640, 1.0, "expo.out", (800, 800)),
-    (0.55, 0.45, 640, 900, 1.35, "power2.inOut", (700, 1000)),
-    (1.15, 0.8, 640, 3700, 1.0, "power3.inOut", (560, 3600)),
-    (2.05, 0.35, 640, 3800, 1.3, "power2.inOut", (640, 3850)),
-    (2.5, 0.65, 640, 6500, 1.0, "power3.inOut", (500, 6500))]),
- dict(id="prx-vault", url="shanjaydesign.com/#prx-vault", dur=3.0, start=(640, 900, 1.0), intro="whip", stops=[
+    (0.8, 0.75, 640, 3990, 1.2, "power3.inOut", (640, 4000))]),
+ dict(id="prx-vault", url="shanjaydesign.com/#prx-vault", dur=2.2, start=(640, 900, 1.0), intro="whip", stops=[
     (0.0, 0.5, 640, 640, 1.0, "expo.out", (500, 900)),
-    (0.6, 0.65, 640, 1900, 1.0, "power3.inOut", (640, 1890)),
-    (1.35, 0.7, 640, 2950, 1.3, "power3.inOut", (420, 2900)),
-    (2.15, 0.65, 640, 3980, 1.0, "power3.inOut", (700, 3900))]),
- dict(id="elle", url="shanjaydesign.com/#elle", dur=2.7, start=(640, 900, 1.0), intro="whip", stops=[
+    (0.8, 0.75, 640, 2950, 1.3, "power3.inOut", (420, 2900))]),
+ dict(id="elle", url="shanjaydesign.com/#elle", dur=2.2, start=(640, 900, 1.0), intro="whip", stops=[
     (0.0, 0.5, 640, 640, 1.0, "expo.out", (400, 950)),
-    (0.6, 0.7, 640, 2950, 1.0, "power3.inOut", (760, 2900)),
-    (1.45, 0.75, 560, 5380, 1.3, "power3.inOut", (500, 5300))]),
- dict(id="clearline", url="shanjaydesign.com/#clearline", dur=2.7, start=(640, 900, 1.0), intro="whip", stops=[
+    (0.8, 0.75, 560, 5380, 1.3, "power3.inOut", (500, 5300))]),
+ dict(id="clearline", url="shanjaydesign.com/#clearline", dur=2.2, start=(640, 900, 1.0), intro="whip", stops=[
     (0.0, 0.5, 640, 640, 1.0, "expo.out", (860, 760)),
-    (0.6, 0.6, 640, 1890, 1.0, "power3.inOut", (300, 1620)),
-    (1.3, 0.55, 640, 2500, 1.2, "power3.inOut", (640, 2580)),
-    (1.95, 0.6, 640, 3400, 1.0, "power3.inOut", (330, 3180))]),
- dict(id="playstone", url="shanjaydesign.com/#playstone", dur=2.3, start=(640, 900, 1.0), intro="whip", stops=[
-    (0.0, 0.5, 640, 640, 1.0, "expo.out", (640, 780)),
-    (0.6, 0.65, 640, 1760, 1.0, "power3.inOut", (450, 1800)),
-    (1.35, 0.7, 640, 3090, 1.2, "power3.inOut", (640, 3100))]),
+    (0.8, 0.75, 640, 3400, 1.0, "power3.inOut", (330, 3180))]),
  dict(id="outro", page="home", url="shanjaydesign.com", dur=2.6, start=(640, 900, 1.0), intro="whip", stops=[
     (0.0, 0.5, 640, 640, 1.0, "expo.out", (900, 500)),
     (0.6, 0.8, 640, 620, 1.9, "power2.inOut", (756, 733))], outro=True),

@@ -19,15 +19,13 @@
 const tl = gsap.timeline({paused:true});
 tl.set("#elle-cam",{x:0.0,y:232.6,scale:0.8438,transformOrigin:"0 0"},0);
 tl.fromTo("#elle-view",{opacity:0},{opacity:1,duration:.14,ease:"none"},0);
-tl.set("#elle-cur",{x:590.6,y:504.5},0);
+tl.set("#elle-cur",{x:298.7,y:517.2},0);
 tl.to("#elle-cam",{x:0.0,y:32.0,scale:0.8438,duration:0.5,ease:"expo.out"},0.0);
 tl.to("#elle-cur",{x:337.5,y:833.6,duration:0.62,ease:"power2.inOut"},0.0);
-tl.to("#elle-cam",{x:0.0,y:-1917.1,scale:0.8438,duration:0.7,ease:"power3.inOut"},0.6);
-tl.to("#elle-cur",{x:641.2,y:529.8,duration:0.82,ease:"power2.inOut"},0.6);
-tl.to("#elle-cam",{x:-74.2,y:-5329.2,scale:1.0969,duration:0.75,ease:"power3.inOut"},1.45);
-tl.to("#elle-cur",{x:474.2,y:484.2,duration:0.87,ease:"power2.inOut"},1.45);
-tl.to("#elle-cam",{y:-5849.2,duration:.2,ease:"power3.in"},2.50);
-tl.to("#elle-view",{opacity:0,duration:.1,ease:"none"},2.60);
+tl.to("#elle-cam",{x:-74.2,y:-5329.2,scale:1.0969,duration:0.75,ease:"power3.inOut"},0.8);
+tl.to("#elle-cur",{x:474.2,y:484.2,duration:0.87,ease:"power2.inOut"},0.8);
+tl.to("#elle-cam",{y:-5849.2,duration:.2,ease:"power3.in"},2.00);
+tl.to("#elle-view",{opacity:0,duration:.1,ease:"none"},2.10);
 window.__timelines["elle"] = tl;
 </script>
 </template>
