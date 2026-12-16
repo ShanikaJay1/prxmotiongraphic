@@ -1,0 +1,31 @@
+<template>
+<style>
+#root{position:absolute;inset:0;background:#000;overflow:hidden;font-family:Inter,sans-serif}
+#root .view{position:absolute;left:0;top:64px;width:1080px;height:1016px;overflow:hidden;background:#000}
+#root .zoom{position:absolute;inset:0;transform-origin:28% 98%}
+#root video{position:absolute;inset:0;width:100%;height:100%;display:block}
+#root .bar{position:absolute;left:0;top:0;width:1080px;height:64px;background:#0c0c0c;border-bottom:1px solid #1f1f1f;display:flex;align-items:center;gap:10px;padding:0 24px;z-index:20}
+#root .bar i{width:14px;height:14px;border-radius:50%;background:#2c2c2c;display:block}
+#root .url{margin-left:18px;flex:1;height:40px;border-radius:999px;background:#161616;border:1px solid #232323;color:#bdbdbd;font-weight:600;font-size:22px;display:flex;align-items:center;padding:0 22px}
+#root .url b{color:#0099FF;font-weight:600}
+#root .lab{position:absolute;left:36px;bottom:36px;z-index:22;display:flex;align-items:center;gap:14px;background:#0a0a0aee;border:1px solid #262626;border-radius:999px;padding:12px 26px 12px 14px;box-shadow:0 16px 40px #000c}
+#root .lab b{background:#0099FF;color:#fff;font-weight:800;font-size:30px;padding:8px 20px;border-radius:999px;letter-spacing:-.01em}
+#root .lab span{color:#e6e6e6;font-weight:600;font-size:30px}
+#root .chipx{position:absolute;left:0;right:0;bottom:110px;display:flex;justify-content:center;opacity:0;z-index:25}
+#root .chipx span{background:#0099FF;color:#fff;font-weight:800;font-size:48px;letter-spacing:-.02em;padding:22px 48px;border-radius:999px;box-shadow:0 20px 60px #000a}
+</style>
+<div id="root" data-composition-id="elle" data-width="1080" data-height="1080">
+<div id="elle-view" class="view"><div id="elle-zoom" class="zoom"><video id="elle-v" class="clip" data-start="0" data-duration="2.2" data-media-start="0.4" muted playsinline src="assets/rec/elle.mp4"></video></div></div>
+<div id="elle-lab" class="lab"><b>Web design</b><span>Ellë Football Academy</span></div>
+<div class="bar"><i></i><i></i><i></i><div class="url">shanjaydesign.com/<b>#elle</b></div></div>
+</div>
+<script>
+const tl = gsap.timeline({paused:true});
+tl.fromTo("#elle-zoom",{scale:1.15},{scale:1.35,duration:2.2,ease:"power1.inOut"},0);
+tl.fromTo("#elle-view",{opacity:0,filter:"blur(10px)",scale:1.04},{opacity:1,filter:"blur(0px)",scale:1,duration:.22,ease:"power2.out"},0);
+tl.to("#elle-view",{opacity:0,filter:"blur(10px)",duration:.14,ease:"power2.in"},2.06);
+tl.fromTo("#elle-lab",{opacity:0,x:-24},{opacity:1,x:0,duration:.45,ease:"expo.out"},.12);
+tl.to("#elle-lab",{opacity:0,duration:.12},2.06);
+window.__timelines["elle"] = tl;
+</script>
+</template>

@@ -1,8 +1,9 @@
 <template>
 <style>
 #root{position:absolute;inset:0;background:#000;overflow:hidden;font-family:Inter,sans-serif}
-#root .view{position:absolute;left:0;top:0;width:1080px;height:1080px;overflow:hidden;background:#000}
-#root .cam{position:absolute;left:0;top:0;width:1280px;height:12455px}
+#root .view{position:absolute;left:0;top:64px;width:1080px;height:1016px;overflow:hidden;background:#000}
+#root .zoom{position:absolute;inset:0;transform-origin:90% 78%}
+#root video{position:absolute;inset:0;width:100%;height:100%;display:block}
 #root .bar{position:absolute;left:0;top:0;width:1080px;height:64px;background:#0c0c0c;border-bottom:1px solid #1f1f1f;display:flex;align-items:center;gap:10px;padding:0 24px;z-index:20}
 #root .bar i{width:14px;height:14px;border-radius:50%;background:#2c2c2c;display:block}
 #root .url{margin-left:18px;flex:1;height:40px;border-radius:999px;background:#161616;border:1px solid #232323;color:#bdbdbd;font-weight:600;font-size:22px;display:flex;align-items:center;padding:0 22px}
@@ -10,25 +11,21 @@
 #root .lab{position:absolute;left:36px;bottom:36px;z-index:22;display:flex;align-items:center;gap:14px;background:#0a0a0aee;border:1px solid #262626;border-radius:999px;padding:12px 26px 12px 14px;box-shadow:0 16px 40px #000c}
 #root .lab b{background:#0099FF;color:#fff;font-weight:800;font-size:30px;padding:8px 20px;border-radius:999px;letter-spacing:-.01em}
 #root .lab span{color:#e6e6e6;font-weight:600;font-size:30px}
-#root .cur{position:absolute;left:0;top:0;z-index:30;filter:drop-shadow(0 4px 8px #0009)}
+#root .chipx{position:absolute;left:0;right:0;bottom:110px;display:flex;justify-content:center;opacity:0;z-index:25}
+#root .chipx span{background:#0099FF;color:#fff;font-weight:800;font-size:48px;letter-spacing:-.02em;padding:22px 48px;border-radius:999px;box-shadow:0 20px 60px #000a}
 </style>
-<div id="root" data-composition-id="motion" data-width="1080" data-height="1080" data-layout-allow-overflow>
-<div id="motion-view" class="view"><div id="motion-cam" class="cam" data-layout-allow-overflow><img src="assets/caps/prx-vault-1.jpg" style="position:absolute;left:0;top:3200px;width:1280px;height:3200px" alt=""><div style="position:absolute;left:466px;top:5072px;width:774px;height:436px;border-radius:12px;overflow:hidden;background:#000"><video id="motion-vid" class="clip" data-start="0" data-duration="3.2" data-media-start="3.0" muted playsinline src="assets/vid/prx4-linkcard.mp4" style="width:100%;height:100%;display:block;object-fit:cover"></video></div></div></div>
+<div id="root" data-composition-id="motion" data-width="1080" data-height="1080">
+<div id="motion-view" class="view"><div id="motion-zoom" class="zoom"><video id="motion-v" class="clip" data-start="0" data-duration="2.4" data-media-start="0.5" muted playsinline src="assets/rec/motion.mp4"></video></div></div>
 <div id="motion-lab" class="lab"><b>Motion design</b><span>PRX Vault</span></div>
 <div class="bar"><i></i><i></i><i></i><div class="url">shanjaydesign.com/<b>#prx-vault</b></div></div>
-<div id="motion-cur" class="cur"><svg width="44" height="44" viewBox="0 0 24 24"><path d="M5 2.5v17l4.6-4.3 3 6.6 2.7-1.2-3-6.5H18.5z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
 </div>
 <script>
 const tl = gsap.timeline({paused:true});
-tl.set("#motion-cam",{x:-54.0,y:-4068.6,scale:0.9281,transformOrigin:"0 0"},0);
-tl.fromTo("#motion-view",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:.18,ease:"power2.out"},0);
-tl.to("#motion-cam",{x:0.0,y:-3646.8,scale:0.8438,duration:.7,ease:"expo.out"},0);
-tl.to("#motion-cam",{x:-602.5,y:-6480.2,scale:1.3331,duration:1.81,ease:"power2.inOut"},1.34);
-tl.set("#motion-cur",{x:510.5,y:616.3},0);
-tl.to("#motion-cur",{x:863.9,y:745.3,duration:1.10,ease:"power2.inOut"},.25);
-tl.to("#motion-view",{opacity:0,filter:"blur(8px)",duration:.14,ease:"power2.in"},3.06);
-tl.fromTo("#motion-lab",{opacity:0,x:-24},{opacity:1,x:0,duration:.45,ease:"expo.out"},.15);
-tl.to("#motion-lab",{opacity:0,duration:.12},3.06);
+tl.fromTo("#motion-zoom",{scale:1.2},{scale:1.55,duration:2.4,ease:"power1.inOut"},0);
+tl.fromTo("#motion-view",{opacity:0,filter:"blur(10px)",scale:1.04},{opacity:1,filter:"blur(0px)",scale:1,duration:.22,ease:"power2.out"},0);
+tl.to("#motion-view",{opacity:0,filter:"blur(10px)",duration:.14,ease:"power2.in"},2.26);
+tl.fromTo("#motion-lab",{opacity:0,x:-24},{opacity:1,x:0,duration:.45,ease:"expo.out"},.12);
+tl.to("#motion-lab",{opacity:0,duration:.12},2.26);
 window.__timelines["motion"] = tl;
 </script>
 </template>
