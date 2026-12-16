@@ -1,0 +1,30 @@
+<template>
+<style>
+#root{position:absolute;inset:0;background:#000;overflow:hidden;font-family:Inter,sans-serif}
+#root .view{position:absolute;left:0;top:0;width:1080px;height:1080px;overflow:hidden;background:#000}
+#root .cam{position:absolute;left:0;top:0;width:1280px;height:3200px;will-change:transform}
+#root .bar{position:absolute;left:0;top:0;width:1080px;height:64px;background:#0c0c0c;border-bottom:1px solid #1f1f1f;display:flex;align-items:center;gap:10px;padding:0 24px;z-index:20}
+#root .bar i{width:14px;height:14px;border-radius:50%;background:#2c2c2c;display:block}
+#root .url{margin-left:18px;flex:1;height:40px;border-radius:999px;background:#161616;border:1px solid #232323;color:#bdbdbd;font-weight:600;font-size:22px;display:flex;align-items:center;padding:0 22px}
+#root .url b{color:#0099FF;font-weight:600}
+#root .cur{position:absolute;left:0;top:0;z-index:30;filter:drop-shadow(0 4px 8px #0009)}
+</style>
+<div id="root" data-composition-id="outro" data-width="1080" data-height="1080" data-layout-allow-overflow>
+<div id="outro-view" class="view"><div id="outro-cam" class="cam" data-layout-allow-overflow><img src="assets/caps/home-0.jpg" style="position:absolute;left:0;top:0px;width:1280px;height:3200px" alt=""></div></div>
+<div id="outro-chip" style="position:absolute;left:0;right:0;bottom:120px;display:flex;justify-content:center;opacity:0"><span style="background:#0099FF;color:#fff;font-weight:800;font-size:48px;letter-spacing:-.02em;padding:22px 48px;border-radius:999px;box-shadow:0 20px 60px #000a">shanjaydesign.com</span></div>
+<div class="bar"><i></i><i></i><i></i><div class="url">shanjaydesign.com</div></div>
+<div id="outro-cur" class="cur"><div id="outro-ring" style="position:absolute;left:-26px;top:-26px;width:60px;height:60px;border-radius:50%;border:3px solid #0099FF;opacity:0"></div><div id="outro-curi"><svg width="44" height="44" viewBox="0 0 24 24"><path d="M5 2.5v17l4.6-4.3 3 6.6 2.7-1.2-3-6.5H18.5z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg></div></div>
+</div>
+<script>
+const tl = gsap.timeline({paused:true});
+tl.set("#outro-cam",{x:0.0,y:232.6,scale:0.8438,transformOrigin:"0 0"},0);
+tl.fromTo("#outro-view",{opacity:0},{opacity:1,duration:.14,ease:"none"},0);
+tl.set("#outro-cur",{x:540.0,y:582.1},0);
+tl.to("#outro-cam",{x:0.0,y:32.0,scale:0.8438,duration:0.5,ease:"expo.out"},0.0);
+tl.to("#outro-cur",{x:759.4,y:453.9,duration:0.62,ease:"power2.inOut"},0.0);
+tl.to("#outro-cam",{x:-486.0,y:-421.9,scale:1.6031,duration:0.8,ease:"power2.inOut"},0.6);
+tl.to("#outro-cur",{x:726.0,y:753.2,duration:0.92,ease:"power2.inOut"},0.6);
+tl.fromTo("#outro-chip",{opacity:0,y:30,scale:.9},{opacity:1,y:0,scale:1,duration:.5,ease:"back.out(1.5)"},1.2);
+window.__timelines["outro"] = tl;
+</script>
+</template>

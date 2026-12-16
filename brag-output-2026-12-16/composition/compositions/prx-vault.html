@@ -1,0 +1,35 @@
+<template>
+<style>
+#root{position:absolute;inset:0;background:#000;overflow:hidden;font-family:Inter,sans-serif}
+#root .view{position:absolute;left:0;top:0;width:1080px;height:1080px;overflow:hidden;background:#000}
+#root .cam{position:absolute;left:0;top:0;width:1280px;height:6400px;will-change:transform}
+#root .bar{position:absolute;left:0;top:0;width:1080px;height:64px;background:#0c0c0c;border-bottom:1px solid #1f1f1f;display:flex;align-items:center;gap:10px;padding:0 24px;z-index:20}
+#root .bar i{width:14px;height:14px;border-radius:50%;background:#2c2c2c;display:block}
+#root .url{margin-left:18px;flex:1;height:40px;border-radius:999px;background:#161616;border:1px solid #232323;color:#bdbdbd;font-weight:600;font-size:22px;display:flex;align-items:center;padding:0 22px}
+#root .url b{color:#0099FF;font-weight:600}
+#root .cur{position:absolute;left:0;top:0;z-index:30;filter:drop-shadow(0 4px 8px #0009)}
+</style>
+<div id="root" data-composition-id="prx-vault" data-width="1080" data-height="1080" data-layout-allow-overflow>
+<div id="prx-vault-view" class="view"><div id="prx-vault-cam" class="cam" data-layout-allow-overflow><img src="assets/caps/prx-vault-0.jpg" style="position:absolute;left:0;top:0px;width:1280px;height:3200px" alt=""><img src="assets/caps/prx-vault-1.jpg" style="position:absolute;left:0;top:3200px;width:1280px;height:3200px" alt=""></div></div>
+
+<div class="bar"><i></i><i></i><i></i><div class="url">shanjaydesign.com/<b>#prx-vault</b></div></div>
+<div id="prx-vault-cur" class="cur"><div id="prx-vault-ring" style="position:absolute;left:-26px;top:-26px;width:60px;height:60px;border-radius:50%;border:3px solid #0099FF;opacity:0"></div><div id="prx-vault-curi"><svg width="44" height="44" viewBox="0 0 24 24"><path d="M5 2.5v17l4.6-4.3 3 6.6 2.7-1.2-3-6.5H18.5z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg></div></div>
+</div>
+<script>
+const tl = gsap.timeline({paused:true});
+tl.set("#prx-vault-cam",{x:0.0,y:232.6,scale:0.8438,transformOrigin:"0 0"},0);
+tl.fromTo("#prx-vault-view",{opacity:0},{opacity:1,duration:.14,ease:"none"},0);
+tl.set("#prx-vault-cur",{x:421.9,y:572.0},0);
+tl.to("#prx-vault-cam",{x:0.0,y:32.0,scale:0.8438,duration:0.5,ease:"expo.out"},0.0);
+tl.to("#prx-vault-cur",{x:421.9,y:791.4,duration:0.62,ease:"power2.inOut"},0.0);
+tl.to("#prx-vault-cam",{x:0.0,y:-1031.1,scale:0.8438,duration:0.65,ease:"power3.inOut"},0.6);
+tl.to("#prx-vault-cur",{x:540.0,y:563.6,duration:0.77,ease:"power2.inOut"},0.6);
+tl.to("#prx-vault-cam",{x:-162.0,y:-2663.8,scale:1.0969,duration:0.7,ease:"power3.inOut"},1.35);
+tl.to("#prx-vault-cur",{x:298.7,y:517.2,duration:0.82,ease:"power2.inOut"},1.35);
+tl.to("#prx-vault-cam",{x:0.0,y:-2786.1,scale:0.8438,duration:0.65,ease:"power3.inOut"},2.15);
+tl.to("#prx-vault-cur",{x:590.6,y:504.5,duration:0.77,ease:"power2.inOut"},2.15);
+tl.to("#prx-vault-cam",{y:-3306.1,duration:.2,ease:"power3.in"},2.80);
+tl.to("#prx-vault-view",{opacity:0,duration:.1,ease:"none"},2.90);
+window.__timelines["prx-vault"] = tl;
+</script>
+</template>

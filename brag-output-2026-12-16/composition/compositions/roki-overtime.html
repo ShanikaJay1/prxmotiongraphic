@@ -1,0 +1,37 @@
+<template>
+<style>
+#root{position:absolute;inset:0;background:#000;overflow:hidden;font-family:Inter,sans-serif}
+#root .view{position:absolute;left:0;top:0;width:1080px;height:1080px;overflow:hidden;background:#000}
+#root .cam{position:absolute;left:0;top:0;width:1280px;height:8416px;will-change:transform}
+#root .bar{position:absolute;left:0;top:0;width:1080px;height:64px;background:#0c0c0c;border-bottom:1px solid #1f1f1f;display:flex;align-items:center;gap:10px;padding:0 24px;z-index:20}
+#root .bar i{width:14px;height:14px;border-radius:50%;background:#2c2c2c;display:block}
+#root .url{margin-left:18px;flex:1;height:40px;border-radius:999px;background:#161616;border:1px solid #232323;color:#bdbdbd;font-weight:600;font-size:22px;display:flex;align-items:center;padding:0 22px}
+#root .url b{color:#0099FF;font-weight:600}
+#root .cur{position:absolute;left:0;top:0;z-index:30;filter:drop-shadow(0 4px 8px #0009)}
+</style>
+<div id="root" data-composition-id="roki-overtime" data-width="1080" data-height="1080" data-layout-allow-overflow>
+<div id="roki-overtime-view" class="view"><div id="roki-overtime-cam" class="cam" data-layout-allow-overflow><img src="assets/caps/roki-overtime-0.jpg" style="position:absolute;left:0;top:0px;width:1280px;height:3200px" alt=""><img src="assets/caps/roki-overtime-1.jpg" style="position:absolute;left:0;top:3200px;width:1280px;height:3200px" alt=""><img src="assets/caps/roki-overtime-2.jpg" style="position:absolute;left:0;top:6400px;width:1280px;height:2016px" alt=""></div></div>
+
+<div class="bar"><i></i><i></i><i></i><div class="url">shanjaydesign.com/<b>#roki-overtime</b></div></div>
+<div id="roki-overtime-cur" class="cur"><div id="roki-overtime-ring" style="position:absolute;left:-26px;top:-26px;width:60px;height:60px;border-radius:50%;border:3px solid #0099FF;opacity:0"></div><div id="roki-overtime-curi"><svg width="44" height="44" viewBox="0 0 24 24"><path d="M5 2.5v17l4.6-4.3 3 6.6 2.7-1.2-3-6.5H18.5z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg></div></div>
+</div>
+<script>
+const tl = gsap.timeline({paused:true});
+tl.set("#roki-overtime-cam",{x:0.0,y:232.6,scale:0.8438,transformOrigin:"0 0"},0);
+tl.fromTo("#roki-overtime-view",{opacity:0},{opacity:1,duration:.14,ease:"none"},0);
+tl.set("#roki-overtime-cur",{x:590.6,y:605.8},0);
+tl.to("#roki-overtime-cam",{x:0.0,y:32.0,scale:0.8438,duration:0.5,ease:"expo.out"},0.0);
+tl.to("#roki-overtime-cur",{x:675.0,y:707.0,duration:0.62,ease:"power2.inOut"},0.0);
+tl.to("#roki-overtime-cam",{x:-189.0,y:-453.2,scale:1.1391,duration:0.45,ease:"power2.inOut"},0.55);
+tl.to("#roki-overtime-cur",{x:608.3,y:685.9,duration:0.57,ease:"power2.inOut"},0.55);
+tl.to("#roki-overtime-cam",{x:0.0,y:-2549.9,scale:0.8438,duration:0.8,ease:"power3.inOut"},1.15);
+tl.to("#roki-overtime-cur",{x:472.5,y:487.6,duration:0.92,ease:"power2.inOut"},1.15);
+tl.to("#roki-overtime-cam",{x:-162.0,y:-3596.1,scale:1.0969,duration:0.35,ease:"power2.inOut"},2.05);
+tl.to("#roki-overtime-cur",{x:540.0,y:626.8,duration:0.47,ease:"power2.inOut"},2.05);
+tl.to("#roki-overtime-cam",{x:0.0,y:-4912.4,scale:0.8438,duration:0.65,ease:"power3.inOut"},2.5);
+tl.to("#roki-overtime-cur",{x:421.9,y:572.0,duration:0.77,ease:"power2.inOut"},2.5);
+tl.to("#roki-overtime-cam",{y:-5432.4,duration:.2,ease:"power3.in"},3.10);
+tl.to("#roki-overtime-view",{opacity:0,duration:.1,ease:"none"},3.20);
+window.__timelines["roki-overtime"] = tl;
+</script>
+</template>
